@@ -556,7 +556,7 @@
       "status": "synthetic_validated",
       "evidence_paths": [
         "validation/ELIGIBILITY_SCREENING_ACCEPTANCE.md",
-        "tests/test_eligibility_matching.py",
+        "tests/integration/test_eligibility_matching.py",
         "tests/integration/test_eligibility.py",
         "web/tests/e2e/eligibility-screening.spec.ts"
       ]

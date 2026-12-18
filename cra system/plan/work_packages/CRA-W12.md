@@ -40,7 +40,7 @@ CRA能连续完成一次监查，并在下一次按原问题继续跟进。
 | `migrations/versions/0013_eligibility_screening.py` | migration | 筛选期入排核对数据表与历史约束 |
 | `web/src/features/eligibility/EligibilityScreeningWorkspace.tsx` | code | 方案提取、病历上传、逐条结果和CRA复核页面 |
 | `web/src/features/eligibility/eligibility.css` | code | 筛选核对页面样式 |
-| `tests/test_eligibility_matching.py` | test | 提取匹配、未找到、单位和日期反例 |
+| `tests/integration/test_eligibility_matching.py` | test | 提取匹配、未找到、单位和日期反例 |
 | `tests/integration/test_eligibility.py` | test | 真实PostgreSQL/API持久化、幂等和权限 |
 | `tests/fixtures/eligibility/generate_fixtures.py` | test | 纯合成方案和病历生成脚本 |
 | `tests/fixtures/eligibility/artifacts/synthetic_eligibility_protocol.docx` | test | 合成入排方案 |
@@ -123,7 +123,7 @@ uv run --frozen pytest -q tests/integration/test_visit_continuity.py
 - [available] 筛选期入排提取、病历逐条证据、反例与持久化
 
 ```bash
-uv run --frozen pytest -q tests/test_eligibility_matching.py tests/integration/test_eligibility.py
+uv run --frozen pytest -q tests/integration/test_eligibility_matching.py tests/integration/test_eligibility.py
 ```
 
 - [available] 空白项目上传方案和病历的真实浏览器路径

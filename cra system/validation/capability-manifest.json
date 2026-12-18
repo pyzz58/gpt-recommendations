@@ -1193,13 +1193,13 @@
       "evidence": [
         {
           "kind": "test",
-          "path": "tests/test_eligibility_matching.py",
-          "case": "tests/test_eligibility_matching.py::test_protocol_extracts_explicit_inclusion_and_exclusion_with_sources"
+          "path": "tests/integration/test_eligibility_matching.py",
+          "case": "tests/integration/test_eligibility_matching.py::test_protocol_extracts_explicit_inclusion_and_exclusion_with_sources"
         },
         {
           "kind": "test",
-          "path": "tests/test_eligibility_matching.py",
-          "case": "tests/test_eligibility_matching.py::test_missing_record_field_is_not_found_not_not_met"
+          "path": "tests/integration/test_eligibility_matching.py",
+          "case": "tests/integration/test_eligibility_matching.py::test_missing_record_field_is_not_found_not_not_met"
         },
         {
           "kind": "test",
@@ -1643,8 +1643,8 @@
       "evidence": [
         {
           "kind": "test",
-          "path": "tests/test_eligibility_matching.py",
-          "case": "tests/test_eligibility_matching.py::test_each_supported_criterion_has_outcome_reason_and_exact_record_quote"
+          "path": "tests/integration/test_eligibility_matching.py",
+          "case": "tests/integration/test_eligibility_matching.py::test_each_supported_criterion_has_outcome_reason_and_exact_record_quote"
         },
         {
           "kind": "test",

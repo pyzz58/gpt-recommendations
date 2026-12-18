@@ -550,7 +550,7 @@
         "tests/acceptance/test_local_experience.py",
         "tests/fixtures/",
         "tests/integration/test_eligibility.py",
-        "tests/test_eligibility_matching.py",
+        "tests/integration/test_eligibility_matching.py",
         "tools/seed_local_experience.py",
         "uv.lock",
         "web/package-lock.json",

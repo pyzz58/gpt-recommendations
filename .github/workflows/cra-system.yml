@@ -290,7 +290,7 @@ jobs:
       - name: eligibility
         run: >-
           uv run --frozen pytest -vv
-          tests/test_eligibility_matching.py
+          tests/integration/test_eligibility_matching.py
           tests/integration/test_eligibility.py
       - name: playwright-browser
         run: npm exec --prefix web -- playwright install --with-deps chromium

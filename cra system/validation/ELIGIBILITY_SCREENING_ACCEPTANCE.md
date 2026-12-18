@@ -21,7 +21,7 @@
 
 ## 本机实际检查
 
-- `pytest -q tests/test_eligibility_matching.py tests/integration/test_eligibility.py`：7 passed。
+- `pytest -q tests/integration/test_eligibility_matching.py tests/integration/test_eligibility.py`：7 passed。
 - `pytest -q ... tests/acceptance/test_local_experience.py`：新增静态边界检查通过。
 - `npm --prefix web run test`：19 passed。
 - `npm --prefix web run typecheck`：通过。

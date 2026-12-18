@@ -6118,7 +6118,7 @@
           "purpose": "筛选核对页面样式"
         },
         {
-          "path": "tests/test_eligibility_matching.py",
+          "path": "tests/integration/test_eligibility_matching.py",
           "kind": "test",
           "purpose": "提取匹配、未找到、单位和日期反例"
         },
@@ -6236,7 +6236,7 @@
           "availability": "available"
         },
         {
-          "command": "uv run --frozen pytest -q tests/test_eligibility_matching.py tests/integration/test_eligibility.py",
+          "command": "uv run --frozen pytest -q tests/integration/test_eligibility_matching.py tests/integration/test_eligibility.py",
           "availability": "available",
           "purpose": "筛选期入排提取、病历逐条证据、反例与持久化"
         },
