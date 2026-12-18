@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import copy
+import hashlib
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
@@ -139,7 +141,11 @@ def test_policy_bundle_publish_is_immutable_and_idempotent(
     )
     assert first == replay
     assert first.id == project.policy_bundle_id
-    assert first.theory_version == "V0.10"
+    theory = (PROJECT_ROOT / "最高思想.md").read_bytes()
+    version = re.search(r"^版本：(\S+)", theory.decode("utf-8"), re.MULTILINE)
+    assert version is not None
+    assert first.theory_version == version.group(1)
+    assert first.theory_sha256 == hashlib.sha256(theory).hexdigest()
     assert set(first.component_sha256) >= {
         "theory",
         "roadmap",

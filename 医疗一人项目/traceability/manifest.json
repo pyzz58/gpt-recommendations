@@ -20,7 +20,8 @@
         "SEC:15",
         "SEC:20",
         "D-031",
-        "SEC:14.5"
+        "SEC:14.5",
+        "D-033"
       ],
       "technical_refs": [
         "TR-01",
@@ -40,7 +41,7 @@
         "traceability/manifest.json"
       ],
       "implementation_status": "implemented",
-      "source_sha256": "a27055a1a3582de689af0951930c382e132478518d0f190bfe126d67df23fcca",
+      "source_sha256": "539e74e7f7f2f3fcd045ea97689a19e7f51708effffe8df80721158e2898a4b6",
       "implementation_paths": [
         "tools/check_traceability.py",
         "traceability/manifest.json",
@@ -125,7 +126,7 @@
         "services/core/tests/integration/test_w12_workflow_service.py"
       ],
       "implementation_status": "in_progress",
-      "source_sha256": "1178380baad76d8e5f7964f8b0818fb2055dc85b08e6ffbe6c00eb00c41450a9"
+      "source_sha256": "a0432e40d8297079b2696b60b7e6796a78405982a5dcd235c9e18fa244065701"
     },
     {
       "id": "RQ-004",
@@ -322,7 +323,8 @@
       "source_refs": [
         "D-014",
         "D-022",
-        "SEC:7.6"
+        "SEC:7.6",
+        "D-033"
       ],
       "technical_refs": [
         "TR-04",
@@ -361,7 +363,7 @@
         "docs/w12-handoff.md"
       ],
       "implementation_status": "implemented",
-      "source_sha256": "028f6a5d4078e49fdded14c112439c0635b951d28b926900adebc44be6259211",
+      "source_sha256": "8e24bc2ddd4deb5903ced78ea428378d2587a0e76a623a8cdd648683aebc9b60",
       "implementation_paths": [
         "services/core/tests/integration/test_w21_end_to_end.py",
         "services/core/src/medical_one_person/application/plans.py",
@@ -1185,7 +1187,7 @@
         "apps/web/src/app/projects/[id]/external/page.tsx"
       ],
       "implementation_status": "implemented",
-      "source_sha256": "e34bd44091eab6fd0c42fcdf5f2cb93f749d618bdc6d60c5b8f225b18f028031",
+      "source_sha256": "33b0d549b9eade430e67de1c635e72e8519aa92532ad200cf3d05d884eeb7e94",
       "implementation_paths": [
         "docs/w21-end-to-end-report.md",
         "services/core/migrations/versions/e3b8c4d5f601_w20_reliability_regression.py",
@@ -1227,7 +1229,7 @@
         "services/core/src/medical_one_person/api/policies.py"
       ],
       "implementation_status": "implemented",
-      "source_sha256": "8e6ee7e14a15142a6d1bd9711a6e2f1c2177caa5c68fdd1693593d48c097f9ca",
+      "source_sha256": "e0c1692c7519621fbfd4dcae42209a21642891a8134f5dc09efce8c51a7d01ca",
       "implementation_paths": [
         "services/core/src/medical_one_person/domain/policy_bundles.py",
         "services/core/src/medical_one_person/application/policy_bundles.py",
@@ -1291,7 +1293,7 @@
         "docs/w17-handoff.md"
       ],
       "implementation_status": "in_progress",
-      "source_sha256": "67e0d560027445aa778291df878f9be91e765119665891c53e7755f285fa8c27",
+      "source_sha256": "998ba82784b83d2843af0bcce1f5c9dcecc5eeaac1f5d0a7ffa9ba4aeec9ebab",
       "implementation_paths": [
         "services/core/src/medical_one_person/providers/openai_compatible.py",
         "services/core/src/medical_one_person/providers/factory.py",
@@ -1399,7 +1401,7 @@
         "docs/w24-pilot-charter.md"
       ],
       "implementation_status": "planned",
-      "source_sha256": "dd4d20e4b5e67339e7fa0f4fb853fbf1293def954827254789010f65d3dd51e8"
+      "source_sha256": "36a27ec76f295d25b94108039d33aaf20b1d24deae27ebd95b304d53b87b5f04"
     },
     {
       "id": "RQ-034",
@@ -1508,10 +1510,10 @@
       "source_sha256": "eb13de36fefb4f7a2f57a48eb7f454e9bf6263b7210d9d122b194280c8b4b710"
     }
   ],
-  "theory_version": "V0.11",
-  "roadmap_version": "V1.31",
-  "theory_sha256": "0b51619eec453be1b1a1672ec995ccbf18e7169180ac92fac0d227ab8131b47c",
-  "roadmap_sha256": "92afbfa8022ccdeb4bb5d96ce82aeec9b8688108d9cf4fa52f238e1910aac3a9",
+  "theory_version": "V0.12",
+  "roadmap_version": "V1.32",
+  "theory_sha256": "434a4803f9d439ebec04c949a32df8dd1610b0ba291f4040655ee9ff7abd6f43",
+  "roadmap_sha256": "65234f6f658eff43359a63248c3cc8523f420e6c59227224f60f50fe4eb115e0",
   "source_snapshots": {
     "A01": "be8e0391c51d8b58b68595e4f7adbe35bac5764c7f18a61a50465cdc29c1a702",
     "A02": "4f68c00561dec1f0c4af4c06a99b636d2b53cca47cdd206298e7a9107212a6c6",
@@ -1549,8 +1551,8 @@
     "D-008": "b87a5fdf8201eafe87f17e5e969653fe3031d2984c244e1383829d8fcf4f5b05",
     "D-009": "a4d7c044a39efbfb7130a1c2d3cfa12a9c9f52dccec905897b3dbf60ed9a98a9",
     "D-010": "f354dd04f8bb7d916d25558a9b5b2f799ffe56efca461c06fbdf14e49871fb9d",
-    "D-011": "b7a4dd5167feb0cae438a10673202496a1fc857ef62f3591aa2dff56bd8ccb47",
-    "D-012": "25f11df1977886957d5d44dac4c8448cf3fc94d34a1604feb76e20cf2d5699f8",
+    "D-011": "455e3233e6b73fb0a951f6283c3dd525bdf48477e72ca895365eb00ae136601f",
+    "D-012": "60a1a884cdb72f708cf14ab678d3835e4a8c6b7215d2bb056d1fd7de655d28c1",
     "D-013": "7a2cbbb51c5c3a539e69b543acdc9064fb2701f261d383f8c20c4fcaba079357",
     "D-014": "3d304a3d343a3e6964cc6a4f7eaf8c0571fa4ed412680b9e115a641eb41f12a3",
     "D-015": "a66a9914bd7f1f7671a49411910b58f0edcccd170e1d6675cf1103371a58bdb3",
@@ -1571,7 +1573,8 @@
     "D-030": "b421323fd1dc529fd7156b5f9274f6c0fa24a8908c6b3f091335fa3ae08c4cb3",
     "D-031": "e19fafc9f25cd62ecd9e1198ce955e5489b80fba7b3544fd2e135f7392c07139",
     "D-032": "3d4c22efff2b147c08a9cdf177543eac91a0953b2c06f64313511f33891f075d",
-    "SEC:1": "52e486d89ee01d3fbaa7ab6523701790d6521eb0ed0d4b938079630b0186d429",
+    "D-033": "8fbd8e98f7742b2483439055f4ced6f9544aa3ddb3256e5bb2a8e91e135cc3d0",
+    "SEC:1": "19f814661112ae3da3b091c937311fd8e4e3715ffa772451659b222842a4875a",
     "SEC:10": "4caee8c489e2f438d2dbceecbead92d446a213db5d40a40471331c671e086ec5",
     "SEC:10.1": "b7f0bfdb75b16ea23113b34fb6a81fb1cb51d83208bf3c01499468d731c960e6",
     "SEC:10.2": "cddc7d1745dca8b632358d8d12318ab818beec1eb04fa2f0b54325b43e0c1dcb",
@@ -1586,20 +1589,20 @@
     "SEC:11.5": "d5a49fffe64408a8c8b014bfa9eebb53c52591d9639fa0670da10d654e87887b",
     "SEC:12": "b3dae2aaee9061835a130037e69a5059af27b3057c344159bdf51a381827cbb2",
     "SEC:13": "6652bc09901a0d8c2f41e6c8b10b90a29152ab4cc47b16b6af32113b09e8bd89",
-    "SEC:14": "86f379f00cb3205366d838231a5e3a0fba6f188de33062f3a8468dce7c011f80",
+    "SEC:14": "bfa53968d48112055100f027efda652ab8bb3c1279a06628afe2f30c8847b47c",
     "SEC:14.1": "ead0ff5cdc0cbaf1a289cce340ee2d76f2ea8a9128cbdb974befa0a111f76486",
     "SEC:14.2": "4147762299dec3a53c2ee856c49b2f954d097a8aabb1192088bcd385a6df4691",
     "SEC:14.3": "b6db822470a775dd4638ec3afc851d1a5ab36ef44ff6610e24f649e18704b9f0",
-    "SEC:14.4": "90e44adec37f0a10287927a8ab167bf2c133abff6f62307866d92fb1ffe9a3f6",
+    "SEC:14.4": "58fe147933440e8e77c1479a75c639d956ce1ccc38ea6e6717d69e832e40f60a",
     "SEC:14.5": "a1e5d501dd05de3479e6dc576487d15ac65ff0393e3b8ca27d7c23f292491bdb",
-    "SEC:15": "00aac8c43c803ee162b12c96244b281a37508bc76f747c0c96212f64e22c6574",
+    "SEC:15": "965afe776964aa826e41b817aff26d435aa476dd5ccdbd03e77e94a46fab23c8",
     "SEC:16": "db96674223be2de4f39693c6afbaf120674bbcd2fc17e8d7547129993dc16e54",
     "SEC:17": "297a5f5724d39299998295ed7dbad0710a56a3482edb862bf665840fa679ffd8",
     "SEC:18": "1966fcb6011158392d5333e5e575a4afa056a1494b01ae0d047818604622c190",
     "SEC:19": "f9a19f42a44c215923d77fb8597b9bdcb5c94760564af362f5ad1c51883ec47b",
     "SEC:19.1": "6a19ffd4c4402a2283114a5320c6e14d434812aeb1182c8db5127b844186e0d7",
-    "SEC:2": "5eb22249cfa663386cfe1f2597bb12a70ff9a6dc0cbcf13cea9ace3d7e9473d5",
-    "SEC:20": "84d4182a5dba69426791bb6bade73a73dcc51c978bb5340979db17812287bbe0",
+    "SEC:2": "2e38e9269166213be727fcf6330fc4180264f885bf01bae838746f5c05090ea1",
+    "SEC:20": "80d6041259a881826de143eec1af204a978b82cb5928a827be4e58f89820d762",
     "SEC:3": "1e5e735d84a3f6c2cb3d94f4d36853d010e75fa64f5781bc668e1412371981ee",
     "SEC:4": "cc6632d2b4f100a59fb85c92a6ebc0bfb75e7dad6b785e130be3b1236863baba",
     "SEC:4.1": "d5e130effdd09ce1dbfac7e64a1070f1360c2aa2e6ddee0442998b94c29c9857",
@@ -1626,9 +1629,9 @@
     "SEC:9": "fa4f5a5bc115eb1b6f60f5593432c2a557ae11400307fb9def5737e995b4d7d1"
   },
   "last_sync": {
-    "at": "2026-11-25T11:11:00.462691+00:00",
-    "note": "按2026-11-25用户指令采纳Claude通用建议：同步思想V0.11/D-032/第7.4、10.5、11.4、19.1节、技术V1.31/TR-05/09/15/19/20/22、RQ-035/AT-035与新增W24关卡补充。科学和运营分工不变，反馈允许支持原决定，D1—D8仅为待核问题线索，规则与实现/测试/现实验证分开。SEC:7仅受7.4子节影响，其余角色与技能实现不变；历史W24档案和所有验收记录保持原件，后续新试点另建版本。既有代码与完成状态不变，新增条件为planned，本轮未执行应用验收。",
-    "meaning": "Operator records semantic review; hashes only detect structural drift."
+    "at": "2026-12-18T00:00:00+08:00",
+    "note": "D-033 更新研究入口、继承范围与内部协作验收要求。仅同步文档索引，历史验收记录保持原样。",
+    "meaning": "Document mapping only. No test result is granted."
   },
   "supporting_artifacts": [
     {
