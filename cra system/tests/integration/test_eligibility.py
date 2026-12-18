@@ -88,6 +88,7 @@ def settings(tmp_path: Path) -> Settings:
         CRA_SESSION_COOKIE_SECURE=False,
         CRA_SYNTHETIC_ACTOR_ID="synthetic-cra-a",
         CRA_SYNTHETIC_TENANT_ID="synthetic-eligibility",
+        CRA_SYNTHETIC_PLATFORM_ADMIN=False,
         CRA_STORAGE_BACKEND="local",
         CRA_PRIVATE_STORAGE_LOCAL_PATH=str(tmp_path / "private"),
         CRA_MODEL_PROVIDER="disabled",
