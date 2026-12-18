@@ -1630,7 +1630,7 @@
   },
   "last_sync": {
     "at": "2026-12-18T00:00:00+08:00",
-    "note": "D-033 更新研究入口、继承范围与内部协作验收要求。仅同步文档索引，历史验收记录保持原样。",
+    "note": "D-033. Regression evidence for 59055f1. W23 native operations not rerun. W24 remains unstarted. Superseded results archived unchanged.",
     "meaning": "Document mapping only. No test result is granted."
   },
   "supporting_artifacts": [
@@ -3062,7 +3062,7 @@
         "RQ-033",
         "RQ-034"
       ],
-      "sha256": "6d819979c09222b5743d0511d9d9c8a971e7e5106cf5037c271b1d829fbdb718"
+      "sha256": "d6a7f6df059db91eae491751fe83dc748491d4b85abbe213cf45c4e2767395d9"
     },
     {
       "path": "docs/audits/pr81-closure-and-retrospective.md",

@@ -1,0 +1,12 @@
+Selected lines from public GitHub Actions job, PostgreSQL application tests step 7, success.
+https://github.com/pyzz58/gpt-recommendations/actions/runs/50253239402/job/154993475798
+Medical subtree 5e71a13a3840af58fed487aff1414c5d64c9eb27 is identical at the PR head and tested merge commit 66b6ec049110e961c81725d91ae9b6bfb35785f0.
+Three export checks skipped. No provider call, hardware, deployment or real pilot validated here.
+2026-12-18T08:03:39.3716800Z HEAD is now at 66b6ec0 Merge 59055f1bcb54500320a200b9304d2b04acc15ed8 into b2b95c34f8e557eef29c06d5a0382dee9e218f40
+2026-12-18T08:03:57.0921833Z ##[group]Run uv run --project services/core --frozen pytest services/core/tests -q -ra
+2026-12-18T08:04:42.2146570Z ........................................................s............... [ 40%]
+2026-12-18T08:05:01.2561704Z ..................s................................................s.... [ 81%]
+2026-12-18T08:05:02.1531300Z .................................                                        [100%]
+2026-12-18T08:05:02.1538272Z SKIPPED [1] services/core/tests/integration/test_w14_export_api.py:32: LibreOffice and Poppler are required for W14 API acceptance
+2026-12-18T08:05:02.1539058Z SKIPPED [1] services/core/tests/integration/test_w21_end_to_end.py:591: LibreOffice and Poppler are required for W21 real-file verification
+2026-12-18T08:05:02.1539794Z SKIPPED [1] services/core/tests/unit/test_w14_exports.py:128: LibreOffice and Poppler are required for W14 file acceptance

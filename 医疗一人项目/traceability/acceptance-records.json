@@ -31,76 +31,19 @@
         "AT-010",
         "AT-022"
       ],
-      "source_commit": "1569dc49bded94dad0318cbe9b6e63cf4f2115c7",
+      "source_commit": "59055f1bcb54500320a200b9304d2b04acc15ed8",
       "result": "passed",
-      "scope": "Mock software sub-acceptance: reviewed delivery content returns to chief, judgment is independently reviewed, bounded continuation is linked and dispatched. Not full AT or scientific/real-world validation.",
+      "scope": "Application regression in GitHub Actions, software subset only: scientific feedback. No full acceptance or live verification.",
       "commands": [
         {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... MEDICAL_ONE_OFFICE_SOFFICE_PATH=... MEDICAL_ONE_OFFICE_PDFTOPPM_PATH=... uv run --frozen pytest --junitxml=../../traceability/logs/w22-source-mode-pytest.xml",
-          "mode": "mock+real_postgresql+office",
-          "started_at": "2026-11-08T03:31:03+00:00",
-          "finished_at": "2026-11-08T03:31:41+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-pytest.log",
-            "traceability/logs/w22-source-mode-pytest.xml"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... uv run --frozen pytest tests/integration/test_scientific_feedback.py tests/unit/test_scientific_update.py -vv",
-          "mode": "mock+real_postgresql",
-          "started_at": "2026-11-08T03:35:13+00:00",
-          "finished_at": "2026-11-08T03:35:16+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/scientific-feedback-w22-source-mode.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "uv run --frozen ruff check src tests migrations && uv run --frozen mypy src",
-          "mode": "static",
-          "started_at": "2026-11-08T03:32:04+00:00",
-          "finished_at": "2026-11-08T03:32:05+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-ruff.log",
-            "traceability/logs/w22-source-mode-mypy.log"
-          ]
-        },
-        {
           "cwd": ".",
-          "command": "PATH=<pnpm-runtime> pnpm --dir apps/web check",
-          "mode": "web_build",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:32:17+00:00",
+          "command": "uv run --project services/core --frozen pytest services/core/tests -q -ra",
+          "mode": "github_ci_mock_postgresql",
+          "started_at": "2026-12-18T08:03:57Z",
+          "finished_at": "2026-12-18T08:05:03Z",
           "exit_code": 0,
           "artifacts": [
-            "traceability/logs/w22-source-mode-web.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_MIGRATION_DATABASE_URL=... uv run --frozen alembic upgrade head && uv run --frozen alembic downgrade f4a2c7d9e601 && uv run --frozen alembic upgrade head",
-          "mode": "real_postgresql",
-          "started_at": "2026-11-08T03:31:53+00:00",
-          "finished_at": "2026-11-08T03:31:54+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-migration.log"
-          ]
-        },
-        {
-          "cwd": ".",
-          "command": "python3 tools/test_traceability.py",
-          "mode": "traceability_selftest",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:33:48+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-trace-tests.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         }
       ],
@@ -108,9 +51,7 @@
         "mock": {
           "status": "passed",
           "evidence": [
-            "docs/scientific-feedback-acceptance.md",
-            "traceability/logs/scientific-feedback-w22-source-mode.log",
-            "traceability/logs/w22-source-mode-pytest.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         },
         "live": {
@@ -209,31 +150,16 @@
         "schemas",
         "tools"
       ],
-      "source_tree_git_sha256": "c510e47158aca4085cc5dbc346e55b7ec2f23624fc3eea7e0bb44d1f1ba1bec7",
-      "source_tree_worktree_sha256": "c510e47158aca4085cc5dbc346e55b7ec2f23624fc3eea7e0bb44d1f1ba1bec7",
+      "source_tree_git_sha256": "37a56ba214979bdf08aed76c37c24b620d109648ab557ecdd25eb6152fb20d56",
+      "source_tree_worktree_sha256": "37a56ba214979bdf08aed76c37c24b620d109648ab557ecdd25eb6152fb20d56",
       "artifacts": [
-        "docs/scientific-feedback-acceptance.md",
-        "traceability/logs/scientific-feedback-w22-source-mode.log",
-        "traceability/logs/w22-source-mode-migration.log",
-        "traceability/logs/w22-source-mode-mypy.log",
-        "traceability/logs/w22-source-mode-pytest.log",
-        "traceability/logs/w22-source-mode-pytest.xml",
-        "traceability/logs/w22-source-mode-ruff.log",
-        "traceability/logs/w22-source-mode-trace-tests.log",
-        "traceability/logs/w22-source-mode-web.log"
+        "traceability/logs/ci-59055f1.txt"
       ],
       "artifact_hashes": {
-        "docs/scientific-feedback-acceptance.md": "796e8e2ad56978c3d36de41be20a63e763126550bcf3de5202b012f03ec40d07",
-        "traceability/logs/scientific-feedback-w22-source-mode.log": "a8ba19e9682bfd96ce2ef9e437412040b4c907de65de42b4654e9daf688ff246",
-        "traceability/logs/w22-source-mode-migration.log": "c57e6bba10ce11bdb50234ecebbe771cc3b4a6e63f207f88c8fdcd574c855c0c",
-        "traceability/logs/w22-source-mode-mypy.log": "45cd732b059538f71b7ce21bbf7979985ada6de5a5ca0cf10f66de2702e36c06",
-        "traceability/logs/w22-source-mode-pytest.log": "eec46fbf9ddb25f3c4c3706ac1b63adb695bd71a6eb9f9735c76472f7308c64f",
-        "traceability/logs/w22-source-mode-pytest.xml": "65886579ed21ed7bc0a372ea4a77b5c9e337cd183c6849b9e893965829f6a128",
-        "traceability/logs/w22-source-mode-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "traceability/logs/w22-source-mode-trace-tests.log": "ff50e965fd19f28f83796397169245cf31ce24b907f2439019671362d1b2b823",
-        "traceability/logs/w22-source-mode-web.log": "4ede41bf54ea78b4c56ab225406c7bd3d3ac716ccc16a72b59a9e92b0c90f434"
+        "traceability/logs/ci-59055f1.txt": "e675ca88c218ca6714114bfd4283eaedab9f93f103523dad1246d6191fc5c43c"
       },
       "uncovered": [
+        "Three export checks skipped. No native deployment, live model, real email, clinical or external validation in this rerun.",
         "No live model, independent professional model judgment, human expert or real outsourcing validation.",
         "Three Office/Poppler checks skipped in CI; not passed.",
         "Owner records review under role contracts; not autonomous scientific acceptance.",
@@ -278,87 +204,19 @@
         "AT-030",
         "AT-032"
       ],
-      "source_commit": "1569dc49bded94dad0318cbe9b6e63cf4f2115c7",
-      "result": "passed",
-      "scope": "W23 local mock deployment sub-acceptance: empty PostgreSQL migration, single-entry start/ready/status/stop, runtime storage and queue checks, worker heartbeat, static Compose packaging, and full application regression. Docker/container execution is not passed.",
+      "source_commit": "59055f1bcb54500320a200b9304d2b04acc15ed8",
+      "result": "not_run",
+      "scope": "Regression suite only. Native operations not rerun against this revision. Prior local results preserved in traceability/history/acceptance-records-025a6ec.json.",
       "commands": [
         {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... MEDICAL_ONE_OFFICE_SOFFICE_PATH=... MEDICAL_ONE_OFFICE_PDFTOPPM_PATH=... uv run --frozen pytest --junitxml=../../traceability/logs/w22-source-mode-pytest.xml",
-          "mode": "mock+real_postgresql+office",
-          "started_at": "2026-11-08T03:31:03+00:00",
-          "finished_at": "2026-11-08T03:31:41+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-pytest.log",
-            "traceability/logs/w22-source-mode-pytest.xml"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... uv run --frozen pytest tests/test_system.py tests/unit/test_w23_config.py tests/unit/test_w23_cli.py tests/unit/test_w23_runtime_health.py tests/unit/test_w23_deployment_package.py tests/integration/test_w23_runtime_health_integration.py -vv",
-          "mode": "mock+real_postgresql+subprocess",
-          "started_at": "2026-11-08T03:35:17+00:00",
-          "finished_at": "2026-11-08T03:35:18+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w23-source-mode-tests.log"
-          ]
-        },
-        {
           "cwd": ".",
-          "command": "MEDICAL_ONE_CONFIG_FILE=<external-file> MEDICAL_ONE_RUNTIME_DIR=<external-state> ./scripts/medical-one.sh smoke",
-          "mode": "mock+real_postgresql+subprocess",
-          "started_at": "2026-11-08T03:35:35+00:00",
-          "finished_at": "2026-11-08T03:35:40+00:00",
+          "command": "uv run --project services/core --frozen pytest services/core/tests -q -ra",
+          "mode": "github_ci_mock_postgresql",
+          "started_at": "2026-12-18T08:03:57Z",
+          "finished_at": "2026-12-18T08:05:03Z",
           "exit_code": 0,
           "artifacts": [
-            "traceability/logs/w23-source-mode-smoke.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_MIGRATION_DATABASE_URL=... uv run --frozen alembic upgrade head && uv run --frozen alembic downgrade f4a2c7d9e601 && uv run --frozen alembic upgrade head; psql revision/RLS checks",
-          "mode": "real_postgresql",
-          "started_at": "2026-11-08T03:31:53+00:00",
-          "finished_at": "2026-11-08T03:31:54+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-migration.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "uv run --frozen ruff check src tests migrations && uv run --frozen mypy src",
-          "mode": "static",
-          "started_at": "2026-11-08T03:32:04+00:00",
-          "finished_at": "2026-11-08T03:32:05+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-ruff.log",
-            "traceability/logs/w22-source-mode-mypy.log"
-          ]
-        },
-        {
-          "cwd": ".",
-          "command": "PATH=<pnpm-runtime> pnpm --dir apps/web check",
-          "mode": "web_build",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:32:17+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-web.log"
-          ]
-        },
-        {
-          "cwd": ".",
-          "command": "uv run --project services/core --frozen python tools/check_deployment.py",
-          "mode": "static+subprocess",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:32:11+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-deployment.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         }
       ],
@@ -366,10 +224,7 @@
         "mock": {
           "status": "passed",
           "evidence": [
-            "docs/w23-handoff.md",
-            "traceability/logs/w23-source-mode-tests.log",
-            "traceability/logs/w23-source-mode-smoke.log",
-            "traceability/logs/w22-source-mode-migration.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         },
         "live": {
@@ -456,30 +311,13 @@
         }
       ],
       "artifacts": [
-        "docs/w23-handoff.md",
-        "traceability/logs/w22-source-mode-deployment.log",
-        "traceability/logs/w22-source-mode-migration.log",
-        "traceability/logs/w22-source-mode-mypy.log",
-        "traceability/logs/w22-source-mode-pytest.log",
-        "traceability/logs/w22-source-mode-pytest.xml",
-        "traceability/logs/w22-source-mode-ruff.log",
-        "traceability/logs/w22-source-mode-web.log",
-        "traceability/logs/w23-source-mode-smoke.log",
-        "traceability/logs/w23-source-mode-tests.log"
+        "traceability/logs/ci-59055f1.txt"
       ],
       "artifact_hashes": {
-        "docs/w23-handoff.md": "ff7193c18b93c63257e2bd83c9c3376486da2682a15d9ca74b30bb41f790692e",
-        "traceability/logs/w22-source-mode-deployment.log": "b6bd68204ab415e8cf7a5ecbc5e50ea9ef781bbecfb87916dba6f0a964c17fd1",
-        "traceability/logs/w22-source-mode-migration.log": "c57e6bba10ce11bdb50234ecebbe771cc3b4a6e63f207f88c8fdcd574c855c0c",
-        "traceability/logs/w22-source-mode-mypy.log": "45cd732b059538f71b7ce21bbf7979985ada6de5a5ca0cf10f66de2702e36c06",
-        "traceability/logs/w22-source-mode-pytest.log": "eec46fbf9ddb25f3c4c3706ac1b63adb695bd71a6eb9f9735c76472f7308c64f",
-        "traceability/logs/w22-source-mode-pytest.xml": "65886579ed21ed7bc0a372ea4a77b5c9e337cd183c6849b9e893965829f6a128",
-        "traceability/logs/w22-source-mode-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "traceability/logs/w22-source-mode-web.log": "4ede41bf54ea78b4c56ab225406c7bd3d3ac716ccc16a72b59a9e92b0c90f434",
-        "traceability/logs/w23-source-mode-smoke.log": "4e2dfe0c8aa5b4b4950fae68e384deaa5bf128310c11826a7e0d8fc05b3f843e",
-        "traceability/logs/w23-source-mode-tests.log": "880d4bde7cb2c7dae551e1e99d581801cd703bb3f6af3f3ca3ea7208b43e6930"
+        "traceability/logs/ci-59055f1.txt": "e675ca88c218ca6714114bfd4283eaedab9f93f103523dad1246d6191fc5c43c"
       },
       "uncovered": [
+        "Three export checks skipped. No native deployment, live model, real email, clinical or external validation in this rerun.",
         "Docker/Compose image build and container start were not run because Docker is unavailable.",
         "No public deployment, production load, host failure, active database cutover or off-site recovery.",
         "No live provider, real email, human expert, real outsourcing or external side effects.",
@@ -501,8 +339,8 @@
         "scripts",
         "tools"
       ],
-      "source_tree_git_sha256": "20a9d7550ec0db4d88bc1c57a5fb5fa5b7ee1d2ce734b278830f938cdeaeb787",
-      "source_tree_worktree_sha256": "20a9d7550ec0db4d88bc1c57a5fb5fa5b7ee1d2ce734b278830f938cdeaeb787"
+      "source_tree_git_sha256": "df396eb4afca9709ad6dceb3305ac924081bd31cc420a0954786b5ff146a3d2a",
+      "source_tree_worktree_sha256": "df396eb4afca9709ad6dceb3305ac924081bd31cc420a0954786b5ff146a3d2a"
     },
     {
       "id": "ACC-W22-OFFLINE-ADAPTERS",
@@ -535,87 +373,19 @@
         "AT-015",
         "AT-031"
       ],
-      "source_commit": "1569dc49bded94dad0318cbe9b6e63cf4f2115c7",
+      "source_commit": "59055f1bcb54500320a200b9304d2b04acc15ed8",
       "result": "passed",
-      "scope": "W22 offline adapter sub-acceptance: OpenAI-compatible JSON transport and cost gates, SMTP send-only controls, PubMed E-utilities offline transport, and source snapshots that record only actual participant adapters with explicit mock/live execution mode. Mixed-mode requests fail before retrieval or persistence. No real network call.",
+      "scope": "Application regression in GitHub Actions, software subset only: offline adapters. No full acceptance or live verification.",
       "commands": [
         {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... MEDICAL_ONE_OFFICE_SOFFICE_PATH=... MEDICAL_ONE_OFFICE_PDFTOPPM_PATH=... uv run --frozen pytest --junitxml=../../traceability/logs/w22-source-mode-pytest.xml",
-          "mode": "mock+real_postgresql+office",
-          "started_at": "2026-11-08T03:31:03+00:00",
-          "finished_at": "2026-11-08T03:31:41+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-pytest.log",
-            "traceability/logs/w22-source-mode-pytest.xml"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... uv run --frozen pytest tests/unit/test_w07_sources_parsers.py tests/unit/test_w22_pubmed_http.py tests/integration/test_w22_source_api.py -vv",
-          "mode": "offline_transport+real_postgresql",
-          "started_at": "2026-11-08T03:31:58+00:00",
-          "finished_at": "2026-11-08T03:32:00+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-targeted.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_MIGRATION_DATABASE_URL=... uv run --frozen alembic upgrade head && uv run --frozen alembic downgrade f4a2c7d9e601 && uv run --frozen alembic upgrade head; psql revision/RLS checks",
-          "mode": "real_postgresql",
-          "started_at": "2026-11-08T03:31:53+00:00",
-          "finished_at": "2026-11-08T03:31:54+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-migration.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "uv run --frozen ruff check src tests migrations && uv run --frozen mypy src",
-          "mode": "static",
-          "started_at": "2026-11-08T03:32:04+00:00",
-          "finished_at": "2026-11-08T03:32:05+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-ruff.log",
-            "traceability/logs/w22-source-mode-mypy.log"
-          ]
-        },
-        {
           "cwd": ".",
-          "command": "PATH=<pnpm-runtime> pnpm --dir apps/web check",
-          "mode": "web_build",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:32:17+00:00",
+          "command": "uv run --project services/core --frozen pytest services/core/tests -q -ra",
+          "mode": "github_ci_mock_postgresql",
+          "started_at": "2026-12-18T08:03:57Z",
+          "finished_at": "2026-12-18T08:05:03Z",
           "exit_code": 0,
           "artifacts": [
-            "traceability/logs/w22-source-mode-web.log"
-          ]
-        },
-        {
-          "cwd": ".",
-          "command": "uv run --project services/core --frozen python tools/check_deployment.py",
-          "mode": "static",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:32:11+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-deployment.log"
-          ]
-        },
-        {
-          "cwd": ".",
-          "command": "python3 tools/test_traceability.py",
-          "mode": "traceability_selftest",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:33:48+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-trace-tests.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         }
       ],
@@ -623,9 +393,7 @@
         "mock": {
           "status": "passed",
           "evidence": [
-            "docs/w22-offline-acceptance.md",
-            "traceability/logs/w22-source-mode-targeted.log",
-            "traceability/logs/w22-source-mode-pytest.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         },
         "live": {
@@ -637,7 +405,7 @@
           "evidence": []
         },
         "real_outsourcing": {
-          "status": "not_applicable",
+          "status": "not_run",
           "evidence": []
         }
       },
@@ -752,34 +520,13 @@
         }
       ],
       "artifacts": [
-        "docs/w22-handoff.md",
-        "docs/w22-offline-acceptance.md",
-        "traceability/logs/w22-source-mode-deployment.log",
-        "traceability/logs/w22-source-mode-migration.log",
-        "traceability/logs/w22-source-mode-mypy.log",
-        "traceability/logs/w22-source-mode-pytest.log",
-        "traceability/logs/w22-source-mode-pytest.xml",
-        "traceability/logs/w22-source-mode-ruff.log",
-        "traceability/logs/w22-source-mode-targeted.log",
-        "traceability/logs/w22-source-mode-trace-check.log",
-        "traceability/logs/w22-source-mode-trace-tests.log",
-        "traceability/logs/w22-source-mode-web.log"
+        "traceability/logs/ci-59055f1.txt"
       ],
       "artifact_hashes": {
-        "docs/w22-handoff.md": "52772a09a875788c00c6632a8afd8f9103baff45bc1a11cd47193c1fef34e804",
-        "docs/w22-offline-acceptance.md": "e333d9097ecb73448259dd4ad75ead6d96810c145284c5f1573804101497a790",
-        "traceability/logs/w22-source-mode-deployment.log": "b6bd68204ab415e8cf7a5ecbc5e50ea9ef781bbecfb87916dba6f0a964c17fd1",
-        "traceability/logs/w22-source-mode-migration.log": "c57e6bba10ce11bdb50234ecebbe771cc3b4a6e63f207f88c8fdcd574c855c0c",
-        "traceability/logs/w22-source-mode-mypy.log": "45cd732b059538f71b7ce21bbf7979985ada6de5a5ca0cf10f66de2702e36c06",
-        "traceability/logs/w22-source-mode-pytest.log": "eec46fbf9ddb25f3c4c3706ac1b63adb695bd71a6eb9f9735c76472f7308c64f",
-        "traceability/logs/w22-source-mode-pytest.xml": "65886579ed21ed7bc0a372ea4a77b5c9e337cd183c6849b9e893965829f6a128",
-        "traceability/logs/w22-source-mode-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "traceability/logs/w22-source-mode-targeted.log": "7867f50514cfa14b9b0e1491cbf6120c833fc9621575bd9fea23d74adfab7fff",
-        "traceability/logs/w22-source-mode-trace-check.log": "f95fbcc7d764bda6d81155b9833d555f840942357658dc5cf0fbcdbcc6c4bcf9",
-        "traceability/logs/w22-source-mode-trace-tests.log": "ff50e965fd19f28f83796397169245cf31ce24b907f2439019671362d1b2b823",
-        "traceability/logs/w22-source-mode-web.log": "4ede41bf54ea78b4c56ab225406c7bd3d3ac716ccc16a72b59a9e92b0c90f434"
+        "traceability/logs/ci-59055f1.txt": "e675ca88c218ca6714114bfd4283eaedab9f93f103523dad1246d6191fc5c43c"
       },
       "uncovered": [
+        "Three export checks skipped. No native deployment, live model, real email, clinical or external validation in this rerun.",
         "No real model provider credentials, model ID, approved rates, spending cap or connectivity test.",
         "No real SMTP account, from address, test recipient, credential or send authorization.",
         "The separate ACC-W22-PUBMED-LIVE record covers one authorized live PubMed metadata query; the W22 aggregate remains IN_PROGRESS because model and email live acceptance did not run.",
@@ -801,8 +548,8 @@
         "services/core/uv.lock",
         "tools"
       ],
-      "source_tree_git_sha256": "c510e47158aca4085cc5dbc346e55b7ec2f23624fc3eea7e0bb44d1f1ba1bec7",
-      "source_tree_worktree_sha256": "c510e47158aca4085cc5dbc346e55b7ec2f23624fc3eea7e0bb44d1f1ba1bec7"
+      "source_tree_git_sha256": "37a56ba214979bdf08aed76c37c24b620d109648ab557ecdd25eb6152fb20d56",
+      "source_tree_worktree_sha256": "37a56ba214979bdf08aed76c37c24b620d109648ab557ecdd25eb6152fb20d56"
     },
     {
       "id": "ACC-W22-PUBMED-LIVE",
@@ -1125,65 +872,30 @@
         "AT-032",
         "AT-033"
       ],
-      "source_commit": "1569dc49bded94dad0318cbe9b6e63cf4f2115c7",
+      "source_commit": "59055f1bcb54500320a200b9304d2b04acc15ed8",
       "result": "not_run",
-      "scope": "W24 readiness tooling only: 16-step coverage schema, graded real-evidence references, baseline gap report and anti-false-completion tests. No real contact, authorization, execution, delivery, acceptance or outsourcing validation.",
+      "scope": "Offline readiness evaluation only. No real pilot authorized or started.",
       "commands": [
         {
-          "cwd": "services/core",
-          "command": "MEDICAL_ONE_TEST_DATABASE_URL=... MEDICAL_ONE_OFFICE_SOFFICE_PATH=... MEDICAL_ONE_OFFICE_PDFTOPPM_PATH=... uv run --frozen pytest --junitxml=../../traceability/logs/w22-source-mode-pytest.xml",
-          "mode": "mock+real_postgresql+office",
-          "started_at": "2026-11-08T03:31:03+00:00",
-          "finished_at": "2026-11-08T03:31:41+00:00",
+          "cwd": ".",
+          "command": "uv run --project services/core --frozen pytest services/core/tests -q -ra",
+          "mode": "github_ci_mock_postgresql",
+          "started_at": "2026-12-18T08:03:57Z",
+          "finished_at": "2026-12-18T08:05:03Z",
           "exit_code": 0,
           "artifacts": [
-            "traceability/logs/w22-source-mode-pytest.log",
-            "traceability/logs/w22-source-mode-pytest.xml"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "uv run --frozen pytest tests/unit/test_w24_phase_validation.py -vv",
-          "mode": "unit",
-          "started_at": "2026-11-08T03:35:19+00:00",
-          "finished_at": "2026-11-08T03:35:19+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w24-source-mode-tests.log"
+            "traceability/logs/ci-59055f1.txt"
           ]
         },
         {
           "cwd": ".",
-          "command": "make pilot-readiness",
-          "mode": "offline_evaluation",
-          "started_at": "2026-11-08T03:35:25+00:00",
-          "finished_at": "2026-11-08T03:35:26+00:00",
+          "command": "PYTHONPATH=services/core/src python -B tools/evaluate_pilot_readiness.py",
+          "mode": "offline_readiness",
+          "started_at": "2026-12-18T08:06:38Z",
+          "finished_at": "2026-12-18T08:06:38Z",
           "exit_code": 0,
           "artifacts": [
-            "traceability/logs/w24-source-mode-readiness.log"
-          ]
-        },
-        {
-          "cwd": "services/core",
-          "command": "uv run --frozen ruff check src tests migrations && uv run --frozen mypy src",
-          "mode": "static",
-          "started_at": "2026-11-08T03:32:04+00:00",
-          "finished_at": "2026-11-08T03:32:05+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-ruff.log",
-            "traceability/logs/w22-source-mode-mypy.log"
-          ]
-        },
-        {
-          "cwd": ".",
-          "command": "PATH=<pnpm-runtime> pnpm --dir apps/web check",
-          "mode": "web_build",
-          "started_at": "2026-11-08T03:32:11+00:00",
-          "finished_at": "2026-11-08T03:32:17+00:00",
-          "exit_code": 0,
-          "artifacts": [
-            "traceability/logs/w22-source-mode-web.log"
+            "traceability/logs/readiness-59055f1.json"
           ]
         }
       ],
@@ -1191,9 +903,8 @@
         "mock": {
           "status": "passed",
           "evidence": [
-            "docs/w24-readiness-ledger.md",
-            "traceability/logs/w24-source-mode-tests.log",
-            "traceability/logs/w24-source-mode-readiness.log"
+            "traceability/logs/ci-59055f1.txt",
+            "traceability/logs/readiness-59055f1.json"
           ]
         },
         "live": {
@@ -1236,30 +947,15 @@
         }
       ],
       "artifacts": [
-        "docs/w24-pilot-charter.md",
-        "docs/w24-readiness-ledger.md",
-        "fixtures/w24-pilot-baseline.json",
-        "traceability/logs/w22-source-mode-mypy.log",
-        "traceability/logs/w22-source-mode-pytest.log",
-        "traceability/logs/w22-source-mode-pytest.xml",
-        "traceability/logs/w22-source-mode-ruff.log",
-        "traceability/logs/w22-source-mode-web.log",
-        "traceability/logs/w24-source-mode-readiness.log",
-        "traceability/logs/w24-source-mode-tests.log"
+        "traceability/logs/ci-59055f1.txt",
+        "traceability/logs/readiness-59055f1.json"
       ],
       "artifact_hashes": {
-        "docs/w24-pilot-charter.md": "effcfba94716d1656df726ef3e626900832810865816f67a67d82f04707ff1f3",
-        "docs/w24-readiness-ledger.md": "f059aea0afd05dc64a88cc0b1487b4f39383117b0bfa76f7c1bc5869b6abf252",
-        "fixtures/w24-pilot-baseline.json": "08f36db70848dcd769a14c6b0f1ad9893d99a873d577c1c406e32ddc48fb8195",
-        "traceability/logs/w22-source-mode-mypy.log": "45cd732b059538f71b7ce21bbf7979985ada6de5a5ca0cf10f66de2702e36c06",
-        "traceability/logs/w22-source-mode-pytest.log": "eec46fbf9ddb25f3c4c3706ac1b63adb695bd71a6eb9f9735c76472f7308c64f",
-        "traceability/logs/w22-source-mode-pytest.xml": "65886579ed21ed7bc0a372ea4a77b5c9e337cd183c6849b9e893965829f6a128",
-        "traceability/logs/w22-source-mode-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
-        "traceability/logs/w22-source-mode-web.log": "4ede41bf54ea78b4c56ab225406c7bd3d3ac716ccc16a72b59a9e92b0c90f434",
-        "traceability/logs/w24-source-mode-readiness.log": "131b8245da12417c543ad99cab7efd036b6ebc5123c8556fafc9f516116f2230",
-        "traceability/logs/w24-source-mode-tests.log": "dd27f0fc0769fefe9a5245a898ad3ab1199a713ed60f9c5545718f0eef209410"
+        "traceability/logs/ci-59055f1.txt": "e675ca88c218ca6714114bfd4283eaedab9f93f103523dad1246d6191fc5c43c",
+        "traceability/logs/readiness-59055f1.json": "131b8245da12417c543ad99cab7efd036b6ebc5123c8556fafc9f516116f2230"
       },
       "uncovered": [
+        "Three export checks skipped. No native deployment, live model, real email, clinical or external validation in this rerun.",
         "No candidate selection, charter confirmation or pilot budget.",
         "No real expert, provider, institution, quote, contract, payment or experiment.",
         "No real execution, original delivery or acceptance evidence.",
@@ -1273,8 +969,8 @@
         "fixtures",
         "docs"
       ],
-      "source_tree_git_sha256": "bdf7291c849ec310e8d32d6fb5343afd177107cba177a45f573088a33ff3dc5c",
-      "source_tree_worktree_sha256": "999240c94fb07bbffcbd878f29a08ed47019fd1d3e32d791bc7aa739f58c1211"
+      "source_tree_git_sha256": "131cefca92fb8c493972bd9977bc85cba723ceee2166ab584e15aca73adc21ed",
+      "source_tree_worktree_sha256": "131cefca92fb8c493972bd9977bc85cba723ceee2166ab584e15aca73adc21ed"
     }
   ]
 }
