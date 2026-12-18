@@ -1,7 +1,7 @@
 # CRA V1A acceptance and capability limits
 
-Date: 2026-11-07. Release candidate:
-`CRA-V1A-ENGINEERING-20261107`.
+Date: 2026-12-18. Engineering candidate:
+`CRA-ENGINEERING-20261218`.
 
 This is an engineering and synthetic acceptance record. It does not establish
 clinical validation, representative hospital-format performance, workflow
@@ -68,8 +68,9 @@ uv run --frozen python tools/build_validation_report.py --check
 | CRA-S38 | synthetic validated | independent synthetic | Manual start dates and event-time version selection |
 | CRA-S39 | synthetic validated | independent synthetic | Source file → EDC match → comparison → safety lead → report |
 | CRA-S40 | synthetic validated | independent synthetic | Historical DOCX/XLSX/text carryover is confirmed and idempotent |
+| CRA-S41 | synthetic validated | independent synthetic | Explicit-numbered synthetic eligibility criteria and text-only medical records are compared criterion by criterion with source quotes; image OCR and the semantic model remain disabled |
 
-Summary: 33 synthetic-validated, 3 engineering-verified, 3 not-evaluated and
+Summary: 34 synthetic-validated, 3 engineering-verified, 3 not-evaluated and
 1 unmet scenario. A scenario is not `verified` merely because another module's
 unit test passed; the manifest records the specific case used for each claim.
 
@@ -90,6 +91,11 @@ unit test passed; the manifest records the specific case used for each claim.
   separation, question topics and grounding. The model output remains a
   limited explanation candidate and cannot close an issue or make a medical
   determination.
+- The 2026-12-18 extension adds CRA-S41: a synthetic document protocol is
+  extracted into 8 sourced eligibility criteria, and a pure-synthetic text
+  record is checked criterion by criterion. The result separates met,
+  not-met, not-found, needs-review and manual-review states. It does not extend
+  ordinary medical-record photo OCR or establish final enrollment decisions.
 - Current source-bound task execution is recorded in
   [run 42444079396](https://github.com/pyzz58/gpt-recommendations/actions/runs/42444079396).
   W13 adds its own source-bound acceptance run before this work package can be

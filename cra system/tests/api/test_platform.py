@@ -176,6 +176,16 @@ def test_health_capabilities_and_openapi(
         assert body["providers"]["model"]["status"] == "not_configured"
         assert body["providers"]["ocr"]["status"] == "not_configured"
         assert body["providers"]["analysis"]["status"] == "not_configured"
+        assert (
+            body["providers"]["eligibility_extractor"]["provider"]
+            == "anchored-eligibility-subset"
+        )
+        assert (
+            body["providers"]["eligibility_extractor"][
+                "automatic_completion_allowed"
+            ]
+            is False
+        )
         module_status = {
             module["module_id"]: module["status"]
             for module in body["modules"]

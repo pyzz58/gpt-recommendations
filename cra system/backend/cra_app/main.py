@@ -28,6 +28,13 @@ from cra_app.edc_import.service import (
     EDCNotFound,
     EDCValidationError,
 )
+from cra_app.eligibility.api import router as eligibility_router
+from cra_app.eligibility.service import (
+    EligibilityConflict,
+    EligibilityNotFound,
+    EligibilityService,
+    EligibilityValidationError,
+)
 from cra_app.governance.api import router as governance_router
 from cra_app.governance.identity import IdentityProvider, build_identity_provider
 from cra_app.governance.service import (
@@ -143,6 +150,7 @@ def create_app(
     issue_service: IssueService | None = None,
     monitoring_service: MonitoringService | None = None,
     template_review_service: TemplateReviewService | None = None,
+    eligibility_service: EligibilityService | None = None,
     edc_import_service: EDCImportService | None = None,
     laboratory_service: LaboratoryService | None = None,
     safety_service: SafetyService | None = None,
@@ -200,6 +208,12 @@ def create_app(
             session_factory,
             documents=document_service,
             governance=governance_service,
+        )
+    if eligibility_service is None:
+        eligibility_service = EligibilityService(
+            session_factory,
+            governance=governance_service,
+            documents=document_service,
         )
     if laboratory_service is None:
         laboratory_service = LaboratoryService(
@@ -303,6 +317,7 @@ def create_app(
     application.state.issue_service = issue_service
     application.state.monitoring_service = monitoring_service
     application.state.template_review_service = template_review_service
+    application.state.eligibility_service = eligibility_service
     application.state.edc_import_service = edc_import_service
     application.state.laboratory_service = laboratory_service
     application.state.safety_service = safety_service
@@ -544,6 +559,33 @@ def create_app(
             content=_error("review_conflict", str(exc)),
         )
 
+    @application.exception_handler(EligibilityNotFound)
+    async def eligibility_not_found_error(
+        request: Request, exc: EligibilityNotFound
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_404_NOT_FOUND,
+            content=_error("eligibility_not_found", str(exc)),
+        )
+
+    @application.exception_handler(EligibilityValidationError)
+    async def eligibility_validation_error(
+        request: Request, exc: EligibilityValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            content=_error("eligibility_validation_failed", str(exc)),
+        )
+
+    @application.exception_handler(EligibilityConflict)
+    async def eligibility_conflict_error(
+        request: Request, exc: EligibilityConflict
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=status.HTTP_409_CONFLICT,
+            content=_error("eligibility_conflict", str(exc)),
+        )
+
     @application.exception_handler(EDCNotFound)
     async def edc_not_found_error(
         request: Request, exc: EDCNotFound
@@ -738,6 +780,7 @@ def create_app(
     application.include_router(platform_router)
     application.include_router(governance_router)
     application.include_router(template_review_router)
+    application.include_router(eligibility_router)
     application.include_router(documents_router)
     application.include_router(rules_router)
     application.include_router(subjects_router)

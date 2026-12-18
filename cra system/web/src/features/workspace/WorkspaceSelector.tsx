@@ -10,6 +10,7 @@ import {
   updateStudy
 } from "../../api/client";
 import { DocumentWorkspace } from "../documents/DocumentWorkspace";
+import { EligibilityScreeningWorkspace } from "../eligibility/EligibilityScreeningWorkspace";
 import { CarryoverReview } from "../issues/CarryoverReview";
 import { StageChecklist } from "../monitoring/StageChecklist";
 import { TemplateReviewConfig } from "../monitoring/TemplateReviewConfig";
@@ -35,6 +36,7 @@ type WorkspaceModule =
   | "documents"
   | "startup"
   | "previsit"
+  | "eligibility"
   | "monitoring"
   | "reports"
   | "closeout";
@@ -54,6 +56,11 @@ const MODULES: { key: WorkspaceModule; label: string; detail: string }[] = [
     key: "previsit",
     label: "访视前",
     detail: "遗留选择、访前信和范围准备"
+  },
+  {
+    key: "eligibility",
+    label: "筛选核对",
+    detail: "方案入排提取、病历逐条证据核对"
   },
   {
     key: "monitoring",
@@ -292,6 +299,13 @@ export function WorkspaceSelector({
               siteId={selectedSite.id}
             />
           </div>
+        );
+      case "eligibility":
+        return (
+          <EligibilityScreeningWorkspace
+            studyId={selectedStudy.id}
+            siteId={selectedSite.id}
+          />
         );
       case "monitoring":
         return (

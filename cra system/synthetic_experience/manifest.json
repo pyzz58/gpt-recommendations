@@ -54,6 +54,16 @@
       "purpose": "track_template",
       "path": "tests/fixtures/reports/artifacts/synthetic_track_template.xlsx",
       "expected": "从同一问题记录生成可打开的 Excel track"
+    },
+    {
+      "purpose": "eligibility_protocol",
+      "path": "tests/fixtures/eligibility/artifacts/synthetic_eligibility_protocol.docx",
+      "expected": "提取4条入选标准与4条排除标准；明确编号和原文，无法结构化的自由文本保留为人工核查"
+    },
+    {
+      "purpose": "clinical_record_text",
+      "path": "tests/fixtures/eligibility/artifacts/synthetic_patient_record.txt",
+      "expected": "逐条核对可读文字病历，区分符合、不符合、未找到、需核实和当前无法自动核查，并显示原句"
     }
   ],
   "seeded_expectations": {
@@ -74,18 +84,24 @@
     "safety_assessment_status": "needs_clarification",
     "safety_question_count": 8,
     "review_template_sections": 3,
-    "review_template_questions": 7
+    "review_template_questions": 7,
+    "eligibility_criteria_count": 8,
+    "eligibility_summary_status": "not_met_candidate",
+    "eligibility_result_count": 8
   },
   "enabled_capabilities": [
     "text_pdf_laboratory_reading",
     "clear_image_laboratory_ocr",
     "anchored_rule_candidate_review",
     "template_driven_review",
+    "anchored_eligibility_criteria_screening",
     "edc_excel_snapshot",
     "docx_xlsx_report_generation"
   ],
   "disabled_capabilities": [
     "safety_analysis_model",
+    "general_clinical_record_image_ocr",
+    "free_text_eligibility_semantic_model",
     "external_send",
     "electronic_signature",
     "edc_write_back"

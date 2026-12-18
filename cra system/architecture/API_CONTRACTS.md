@@ -268,3 +268,16 @@ Issue聚合状态只用于展示；Action分别保存`open/reported_done/complet
 | `PATCH /api/v1/monitoring-review-items/{id}` | expected_revision保存已核查/待核实/不适用/跳过及CRA记录；未知不写成正常 |
 
 本机合成环境可通过受控配置为合成管理员，但生产仍只信OIDC角色。项目切换后所有模块必须按新范围重新读取；模板候选不是Issue，报告回填读取同一核查记录，不复制第二套完成状态。
+
+## 19. 筛选期入排证据核对入口
+
+所有写入继续要求有效会话、当前项目/中心授权、CSRF和幂等键；读取方案、病历原文和保存结果前重新授权。
+
+| 接口 | 实现约束 |
+| --- | --- |
+| `POST /api/v1/document-versions/{version_id}/eligibility-preview` | 只处理当前中心、规则用途的协议资料，返回明确章节/编号的入排候选、原文定位和覆盖警告 |
+| `POST /api/v1/eligibility-matrices`；`GET /api/v1/eligibility-matrices` | 集中确认提取结果并保存可复用清单；清单绑定源方案版本，不读取客户端伪造来源 |
+| `POST /api/v1/eligibility-assessments`；`GET /api/v1/eligibility-assessments/{id}` | 对指定已确认清单和当前中心文字病历逐条核对，返回自动结果、原因、标准引用和病历引用 |
+| `PATCH /api/v1/eligibility-results/{result_id}` | 保存CRA确认、更正或需核实及说明；追加历史，不改写系统初始结果 |
+
+`EligibilityResult.outcome`分开表示`met`、`not_met`、`not_found`、`needs_review`、`manual_review`；排除标准由界面明确显示“触发排除条件”或“排除条件未触发”。证据保留页码/节点/bbox/原句/提取值。普通病历图片OCR和自由文本语义模型未配置时明确返回`EligibilityValidationError`或`manual_review`，不能冒充识别结果。

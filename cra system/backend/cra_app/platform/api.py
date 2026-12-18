@@ -161,6 +161,17 @@ def capabilities(request: Request) -> CapabilityResponse:
                     "free-form clinical protocols require review"
                 ),
             ),
+            "eligibility_extractor": ProviderCapability(
+                provider="anchored-eligibility-subset",
+                status="configured",
+                validated=True,
+                automatic_completion_allowed=False,
+                limitation=(
+                    "validated on explicit headed/numbered synthetic "
+                    "eligibility criteria; free-form criteria and semantic "
+                    "diagnosis synonyms require manual review"
+                ),
+            ),
             "analysis": analysis_capability,
         },
         modules=[

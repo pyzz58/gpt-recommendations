@@ -715,6 +715,80 @@ class LocalSeed:
         )
         return created
 
+    def seed_eligibility(self) -> dict[str, Any]:
+        protocol = self.upload_document(
+            key="local-synthetic-eligibility-protocol",
+            file=(
+                FIXTURES
+                / "eligibility/artifacts/synthetic_eligibility_protocol.docx"
+            ),
+            title="合成筛选期入排方案",
+            document_type="protocol",
+            purpose="rule",
+            media_type=(
+                "application/vnd.openxmlformats-officedocument."
+                "wordprocessingml.document"
+            ),
+        )
+        self.wait_parsed(protocol["document_version_id"])
+        preview = _expect(
+            self.client.post(
+                f"/api/v1/document-versions/"
+                f"{protocol['document_version_id']}/eligibility-preview",
+                headers=self._headers(),
+            )
+        )
+        matrix = _expect(
+            self.client.post(
+                "/api/v1/eligibility-matrices",
+                headers=self._headers(),
+                json={
+                    "expected_revision": 0,
+                    "idempotency_key": (
+                        "local-synthetic-eligibility-matrix"
+                    ),
+                    "source_document_version_id": (
+                        protocol["document_version_id"]
+                    ),
+                    "title": "合成筛选期入排清单",
+                },
+            )
+        )
+        record = self.upload_document(
+            key="local-synthetic-eligibility-record",
+            file=(
+                FIXTURES
+                / "eligibility/artifacts/synthetic_patient_record.txt"
+            ),
+            title="合成筛选期患者病历",
+            document_type="other",
+            purpose="fact",
+            media_type="text/plain",
+        )
+        self.wait_parsed(record["document_version_id"])
+        assessment = _expect(
+            self.client.post(
+                "/api/v1/eligibility-assessments",
+                headers=self._headers(),
+                json={
+                    "expected_revision": 0,
+                    "idempotency_key": (
+                        "local-synthetic-eligibility-assessment"
+                    ),
+                    "matrix_id": matrix["id"],
+                    "record_document_version_id": (
+                        record["document_version_id"]
+                    ),
+                },
+            )
+        )
+        return {
+            "preview": preview,
+            "matrix": matrix,
+            "record": record,
+            "assessment": assessment,
+        }
+
     def summary(
         self,
         edc: dict[str, Any],
@@ -722,6 +796,7 @@ class LocalSeed:
         safety_rules: dict[str, Any],
         safety: dict[str, Any],
         review_template: dict[str, Any],
+        eligibility: dict[str, Any],
     ) -> dict[str, Any]:
         issues = _expect(
             self.client.get(
@@ -771,6 +846,20 @@ class LocalSeed:
                     }
                 ),
             },
+            "eligibility_screening": {
+                "matrix_id": eligibility["matrix"]["id"],
+                "criteria_count": len(
+                    eligibility["matrix"]["criteria"]
+                ),
+                "assessment_id": eligibility["assessment"]["id"],
+                "summary_status": eligibility["assessment"][
+                    "summary_status"
+                ],
+                "result_count": len(
+                    eligibility["assessment"]["results"]
+                ),
+                "warnings": eligibility["preview"]["warnings"],
+            },
         }
 
 
@@ -788,6 +877,7 @@ def main() -> int:
     labs = seed.seed_lab_reports()
     seed.seed_templates()
     review_template = seed.seed_review_template()
+    eligibility = seed.seed_eligibility()
     print(
         json.dumps(
             seed.summary(
@@ -796,6 +886,7 @@ def main() -> int:
                 safety_rules,
                 safety,
                 review_template,
+                eligibility,
             ),
             ensure_ascii=False,
             indent=2,

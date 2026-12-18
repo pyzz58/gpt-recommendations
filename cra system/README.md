@@ -18,13 +18,15 @@ W15已完成部署候选、容器冒烟、配置/恢复检查和反馈模板，�
 
 入口为<http://127.0.0.1:15173>。所有服务只监听本机回环地址，数据库和文件保存在git-ignored的`runtime/`。完整操作顺序、预置资料和实际启用能力见[本机合成体验指南](synthetic_experience/README.md)。这不构成W15试用完成或临床验证。
 
+2026-12-18新增本机合成“筛选核对”：从明确章节和编号的方案提取入排清单，对可提取文字的合成病历逐条显示符合、不符合、未找到、需核实或当前无法自动核查，并保留方案依据、病历原句及独立CRA复核。普通病历图片OCR、自由文本语义模型、真实资料和正式部署仍未启用，W15继续为`blocked`。详见[筛选期验收](validation/ELIGIBILITY_SCREENING_ACCEPTANCE.md)。
+
 ## 完整技术实施入口
 
 先看[第一性原理复核](audit/FIRST_PRINCIPLES_REVIEW_V04.md)及[完整实施路径](plan/IMPLEMENTATION_PATH.md)，再读[技术总路线](architecture/IMPLEMENTATION_ROUTE.md)和当前任务卡。阶段/里程碑/CI要求来自plan/implementation.json，逐项交付来自tasks.json；不另建独立任务状态。W01—W14已完成；W15部署候选已完成镜像构建、迁移、容器启动和健康检查，但真实授权试用仍阻塞。V1A主线选择器为complete。
 
 ## 当前交付和实际状态
 
-本目录包含完整的第一版技术设想、14个模块方案、45条固定编号理论、40个验收场景和16个开发工作包。另有可运行的理论同步检查和少量领域核心示例，用来验证“资料未见不等于漏录”“PD已上报不等于全部整改完成”等关键关系。
+本目录包含完整的第一版技术设想、14个模块方案、46条固定编号理论、41个验收场景和16个开发工作包。另有可运行的理论同步检查和少量领域核心示例，用来验证“资料未见不等于漏录”“PD已上报不等于全部整改完成”等关键关系。
 
 **这些还不是可投入真实监查的完整应用。** 数据库、界面、资料自动提取、OCR、模型、导出和实际部署的开发状态以[工作计划](plan/WORK_PLAN.md)为准；不能把“已设计”记为“已实现”，也不能把基础代码检查通过记为临床试用通过。
 
@@ -43,7 +45,7 @@ W04已在真实PostgreSQL上完成有出处规则候选、项目共享方案的�
 | 直接交给Codex从第一项编程 | [Codex开发入口](CODEX_START_HERE.md)及[逐项任务卡](plan/CODEX_TASKS.md) |
 | 实际技术路线和代码结构 | [实施路线](architecture/IMPLEMENTATION_ROUTE.md) |
 | 系统按临床工作怎样使用 | [第一版业务基线](theory/BASELINE.md) |
-| 每条理论到底要求什么 | [45条理论清单](theory/REQUIREMENTS.md) |
+| 每条理论到底要求什么 | [46条理论清单](theory/REQUIREMENTS.md) |
 | 某条理论对应哪块技术 | [理论—模块—任务—验收对照](traceability/INDEX.md) |
 | 整体怎么组成、为什么这样选择技术 | [系统架构](architecture/SYSTEM.md)及[技术决策](architecture/DECISIONS.md) |
 | 每一模块具体怎么实现 | [模块目录](architecture/MODULES.md) |

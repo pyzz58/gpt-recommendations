@@ -1,0 +1,8 @@
+PURE SYNTHETIC PATIENT RECORD — NOT A REAL PATIENT
+受试者编号：SYN-ELIG-002
+年龄：52岁
+病理诊断：非小细胞肺癌
+知情同意签署日期：2026-02-01
+首次研究操作日期：2026-02-02
+既往治疗：无
+妊娠试验：阴性

@@ -58,7 +58,8 @@
         "M02"
       ],
       "task_ids": [
-        "CRA-W04"
+        "CRA-W04",
+        "CRA-W12"
       ],
       "scenarios": [
         "CRA-S04",
@@ -66,9 +67,10 @@
         "CRA-S06",
         "CRA-S07",
         "CRA-S37",
-        "CRA-S38"
+        "CRA-S38",
+        "CRA-S41"
       ],
-      "revision": 3,
+      "revision": 4,
       "status": "designed",
       "design_path": "architecture/modules/M03-rules.md",
       "planned_code_path": "backend/cra_app/rules/",
@@ -83,7 +85,8 @@
         "CRA-R011",
         "CRA-R019",
         "CRA-R034",
-        "CRA-R041"
+        "CRA-R041",
+        "CRA-R046"
       ]
     },
     {
@@ -140,9 +143,10 @@
         "CRA-S35",
         "CRA-S36",
         "CRA-S39",
-        "CRA-S40"
+        "CRA-S40",
+        "CRA-S41"
       ],
-      "revision": 3,
+      "revision": 4,
       "status": "designed",
       "design_path": "architecture/modules/M05-monitoring.md",
       "planned_code_path": "backend/cra_app/monitoring/",
@@ -156,7 +160,8 @@
         "CRA-R032",
         "CRA-R033",
         "CRA-R037",
-        "CRA-R045"
+        "CRA-R045",
+        "CRA-R046"
       ],
       "optional_integrations": [
         {
@@ -221,7 +226,7 @@
         "CRA-S18",
         "CRA-S19"
       ],
-      "revision": 4,
+      "revision": 5,
       "status": "designed",
       "design_path": "architecture/modules/M07-edc_import.md",
       "planned_code_path": "backend/cra_app/edc_import/",
@@ -255,7 +260,7 @@
         "CRA-S36",
         "CRA-S39"
       ],
-      "revision": 4,
+      "revision": 5,
       "status": "designed",
       "design_path": "architecture/modules/M08-laboratory.md",
       "planned_code_path": "backend/cra_app/laboratory/",
@@ -375,22 +380,25 @@
         "CRA-W04",
         "CRA-W08",
         "CRA-W09",
-        "CRA-W14"
+        "CRA-W14",
+        "CRA-W12"
       ],
       "scenarios": [
         "CRA-S02",
         "CRA-S22",
         "CRA-S30",
-        "CRA-S39"
+        "CRA-S39",
+        "CRA-S41"
       ],
-      "revision": 4,
+      "revision": 5,
       "status": "designed",
       "design_path": "architecture/modules/M12-providers.md",
       "planned_code_path": "backend/cra_app/providers/",
       "requirement_ids": [
         "CRA-R035",
         "CRA-R036",
-        "CRA-R038"
+        "CRA-R038",
+        "CRA-R046"
       ]
     },
     {

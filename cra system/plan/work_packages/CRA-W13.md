@@ -2,7 +2,7 @@
 
 本页由plan/tasks.json生成；目标文件和待实现命令是执行约定，不表示功能已经完成。
 
-状态：verified；分支路线：v1a。
+状态：in_progress；分支路线：v1a。
 前置：CRA-W12。必须按实际verified状态核实。
 
 ## 临床工作目标
@@ -93,7 +93,7 @@ uv run --frozen python tools/build_validation_report.py --check
 
 ## 完成标准
 
-原工作包验收：逐能力给出40场景、独立样本/实际provider证据、关键错误、自动覆盖及人工负担和总耗时；未验证核心自动能力必须记录未达标，不能以人工版替代。本轮还须满足 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 的正常产品验收。
+原工作包验收：逐能力给出40场景、独立样本/实际provider证据、关键错误、自动覆盖及人工负担和总耗时；未验证核心自动能力必须记录未达标，不能以人工版替代。本轮还须满足 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 的正常产品验收。 2026-12-18将筛选期文字病历入排证据核对纳入CRA-S41；普通病历图片OCR和通用语义模型仍不作为已启用能力。
 
 - 每项宣称具备的能力有证据或标未验证。
 - 总时间有实测记录，不编造节时比例。
@@ -101,7 +101,7 @@ uv run --frozen python tools/build_validation_report.py --check
 - 无实际识别证据的版本不得被称为实现核心减负；无法获得环境时如实列provider未验证和剩余工作。
 - UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 在实际 API、PostgreSQL、worker 和浏览器路径中通过；从空白合成项目完成两次连续监查时不得依赖预置业务项目。
 
-关联完整场景：CRA-S01、CRA-S02、CRA-S03、CRA-S04、CRA-S05、CRA-S06、CRA-S07、CRA-S08、CRA-S09、CRA-S10、CRA-S11、CRA-S12、CRA-S13、CRA-S14、CRA-S15、CRA-S16、CRA-S17、CRA-S18、CRA-S19、CRA-S20、CRA-S21、CRA-S22、CRA-S23、CRA-S24、CRA-S25、CRA-S26、CRA-S27、CRA-S28、CRA-S29、CRA-S30、CRA-S31、CRA-S32、CRA-S33、CRA-S34、CRA-S35、CRA-S36、CRA-S37、CRA-S38、CRA-S39、CRA-S40。局部测试通过不自动把全部场景标为verified。
+关联完整场景：CRA-S01、CRA-S02、CRA-S03、CRA-S04、CRA-S05、CRA-S06、CRA-S07、CRA-S08、CRA-S09、CRA-S10、CRA-S11、CRA-S12、CRA-S13、CRA-S14、CRA-S15、CRA-S16、CRA-S17、CRA-S18、CRA-S19、CRA-S20、CRA-S21、CRA-S22、CRA-S23、CRA-S24、CRA-S25、CRA-S26、CRA-S27、CRA-S28、CRA-S29、CRA-S30、CRA-S31、CRA-S32、CRA-S33、CRA-S34、CRA-S35、CRA-S36、CRA-S37、CRA-S38、CRA-S39、CRA-S40、CRA-S41。局部测试通过不自动把全部场景标为verified。
 
 ## 本步不包含
 

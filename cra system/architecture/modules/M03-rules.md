@@ -1,12 +1,12 @@
 # M03 适用规则与分层list
 
-版本：4；状态：W04规则快照、候选提取、用户确认、分层list、启用区间和事件日适用性已实现并有真实PostgreSQL/合成provider证据。代码位置：`backend/cra_app/rules/`。
+版本：5；状态：W04规则快照、候选提取、用户确认、分层list、启用区间和事件日适用性已实现；2026-12-18增加有明确章节/编号的筛选期入排标准提取子集。代码位置：`backend/cra_app/rules/`、`backend/cra_app/eligibility/`。
 
 ## 对应理论和任务
 
-理论：CRA-R002、CRA-R004、CRA-R005、CRA-R006、CRA-R007、CRA-R008、CRA-R009、CRA-R011、CRA-R019、CRA-R034、CRA-R041。完整内容及出处见[理论清单](../../theory/REQUIREMENTS.md)与[对照表](../../traceability/INDEX.md)。
+理论：CRA-R002、CRA-R004、CRA-R005、CRA-R006、CRA-R007、CRA-R008、CRA-R009、CRA-R011、CRA-R019、CRA-R034、CRA-R041、CRA-R046。完整内容及出处见[理论清单](../../theory/REQUIREMENTS.md)与[对照表](../../traceability/INDEX.md)。
 
-工作包：CRA-W04。验收场景：CRA-S04、CRA-S05、CRA-S06、CRA-S07、CRA-S37、CRA-S38。依赖模块：M01、M02。
+工作包：CRA-W04、CRA-W12。验收场景：CRA-S04、CRA-S05、CRA-S06、CRA-S07、CRA-S37、CRA-S38、CRA-S41。依赖模块：M01、M02。
 
 ## 输入、输出和负责的数据
 
@@ -51,3 +51,7 @@ list含前提、触发、分支、例外、后续动作与完成方式，条件C
 测试真实经过PostgreSQL 18.6、DOCX解析、规则提取、用户确认、v1/v2继承、同范围启用日边界和冲突预览。未使用真实临床资料；复杂自由文本仍保留analysis_required，真实方案格式覆盖、专业语义复核和模型provider验证仍待后续授权环境。
 
 2026-11-01独立复核补充：项目默认版本和同一Rule沿革的中心采用关系仍按事件时间选择，中心实际采用版本覆盖同源项目默认激活；独立中心SOP即使使用相同`rule_key`也作为另一Rule参与三层约束，不再仅凭编号删除项目规则。真实PostgreSQL回归同时覆盖同源中心采用与独立同编号规则并存。
+
+## 2026-12-18筛选期入排扩展
+
+新增`eligibility/`业务边界，只读取明确“入选/纳入标准”“排除标准”章节及带编号或列表标记的条目，保存原文锚点、页码/节点位置及可复用清单。年龄阈值、诊断直接文字、知情同意时间、ECOG列表、既往治疗、妊娠/哺乳和明确数值指标可由有锚点确定性provider形成候选；其他自由文本仍为人工核查，不伪造AST或语义判断。原规则树、版本和变更关系不混入这份入排清单，后续回归继续覆盖原W04路径。

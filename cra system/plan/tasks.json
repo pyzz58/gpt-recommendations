@@ -10,7 +10,7 @@
         "M14"
       ],
       "status": "verified",
-      "acceptance": "45条理论、14个模块、任务与验收关联；基础检查及反例测试在GitHub Actions运行。",
+      "acceptance": "46条固定理论、14个模块、任务与验收关联；基础检查及反例测试在GitHub Actions运行。",
       "requirement_ids": [
         "CRA-R039",
         "CRA-R040",
@@ -98,7 +98,7 @@
         "M01",
         "M14"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "PostgreSQL迁移、研究/中心授权、幂等写入、并发版本和审计事务通过跨范围及重复提交测试。本轮还须满足 UX-A01；UX-A02；UX-A03 的正常产品验收。",
       "requirement_ids": [
         "CRA-R002",
@@ -414,6 +414,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "44a25409ca607c1a887511cf56b22053331e1262e782e3d744bec9646f68c47d"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W01",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "44a25409ca607c1a887511cf56b22053331e1262e782e3d744bec9646f68c47d"
+          }
         }
       ],
       "track": "v1a",
@@ -571,7 +583,7 @@
         "M01",
         "M14"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "在Codespaces启动React界面和FastAPI；私有端口，登录/选择项目/健康检查可用，生成依赖锁与软件清单。本轮还须满足 UX-A01；UX-A04；UX-A05 的正常产品验收。",
       "requirement_ids": [
         "CRA-R035",
@@ -974,6 +986,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "68953d3be428d1e550bcc6c4e7382b11cfb3796009108c1eb7751fedb4ae3398"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W02",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "68953d3be428d1e550bcc6c4e7382b11cfb3796009108c1eb7751fedb4ae3398"
+          }
         }
       ],
       "track": "v1a",
@@ -1163,7 +1187,7 @@
         "M02",
         "M12"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "DOCX/PDF/文字解析保留章节、表格、脚注、格式和处理覆盖；异步作业可重试，缺件可登记。本轮还须满足 UX-A06 的正常产品验收。",
       "requirement_ids": [
         "CRA-R003",
@@ -1555,6 +1579,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "2c7261800bbf7061884b7057b362a86b305e51fd365c947bbc05cae0ba39e079"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W03",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "2c7261800bbf7061884b7057b362a86b305e51fd365c947bbc05cae0ba39e079"
+          }
         }
       ],
       "track": "v1a",
@@ -1740,7 +1776,7 @@
         "M03",
         "M12"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "从模拟方案自动形成有出处的候选规则；用户确认增删；例外、且或、版本、冲突和修改轨迹可查看。本轮还须满足 UX-A07 的正常产品验收。",
       "requirement_ids": [
         "CRA-R002",
@@ -2140,6 +2176,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "1a567e1d0a2838f8a489f9466c6cad6f788dc13f74b78560671953e7a0e98a69"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W04",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "1a567e1d0a2838f8a489f9466c6cad6f788dc13f74b78560671953e7a0e98a69"
+          }
         }
       ],
       "track": "v1a",
@@ -2319,7 +2367,7 @@
       "module_ids": [
         "M04"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "EDC/源信息或人工事实导入后可复用；按适用规则计算访视要求；不同资料类别断点分别恢复。本轮还须满足 UX-A08；UX-A09 的正常产品验收。",
       "requirement_ids": [
         "CRA-R010",
@@ -2736,6 +2784,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "833254ee5b1756bdc0719ec0b2ec8885c166f98390671f5e902035643c6032fd"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W05",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "833254ee5b1756bdc0719ec0b2ec8885c166f98390671f5e902035643c6032fd"
+          }
         }
       ],
       "track": "v1a",
@@ -2882,7 +2942,7 @@
         "M05",
         "M06"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "上次报告/track/文字整理为可展开遗留，本次开始提醒；CRA点击确认即可完成所选整改，保留历史和其他待办；Query期限有依据。本轮还须满足 UX-A05；UX-A09；UX-A10 的正常产品验收。",
       "requirement_ids": [
         "CRA-R001",
@@ -3293,6 +3353,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "8388c0d6516aa323f769fc5c363499588fd30d2cb7fcab6a8e4f1635dabf0ac8"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W06",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "8388c0d6516aa323f769fc5c363499588fd30d2cb7fcab6a8e4f1635dabf0ac8"
+          }
         }
       ],
       "track": "v1a",
@@ -3455,7 +3527,7 @@
       "module_ids": [
         "M07"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "预览、列映射、实例和导出范围确认后导入；复导不复制；导出缺项不直接判漏录。本轮还须满足 UX-A08 的正常产品验收。",
       "requirement_ids": [
         "CRA-R013",
@@ -3841,6 +3913,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "3b56804a33f784aa64721bddcb7ccba1eed273820eab72cb583aea22595c2d05"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W07",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "3b56804a33f784aa64721bddcb7ccba1eed273820eab72cb583aea22595c2d05"
+          }
         }
       ],
       "track": "v1a",
@@ -3968,7 +4052,7 @@
         "M08",
         "M12"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "支持格式的检验源文件自动提取/定位后，与EDC Excel先匹配再核对；集中复核低可信、歧义和异常，少量失败才补录或跳过。本轮还须满足 UX-A08；UX-A09 的正常产品验收。",
       "requirement_ids": [
         "CRA-R013",
@@ -4343,6 +4427,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "0cc86f8e21393d15d3d10a6b50266cc384d662ed3c2f9727457fbf0ae3e264f2"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W08",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "0cc86f8e21393d15d3d10a6b50266cc384d662ed3c2f9727457fbf0ae3e264f2"
+          }
         }
       ],
       "track": "v1a",
@@ -4529,7 +4625,7 @@
         "M09",
         "M12"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "基于事实和规则形成候选结论、缺口、针对性问题及证据；医学维度分开，紧急提示不被报告流程延误。本轮还须满足 UX-A09；UX-A10 的正常产品验收。",
       "requirement_ids": [
         "CRA-R007",
@@ -5029,6 +5125,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "3c9f516b4caf2c6e899afb688ca6f2491d95fca35fa0b0d96ad8ce57de2ad87c"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W09",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "3c9f516b4caf2c6e899afb688ca6f2491d95fca35fa0b0d96ad8ce57de2ad87c"
+          }
         }
       ],
       "completion_evidence": {
@@ -5050,7 +5158,7 @@
         "M05",
         "M10"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "原ISF/TMF目录可直接作为对照，附简要缺件与进展；结构化逐步建立，阶段和简洁交接复用原记录。本轮还须在模板驱动监查工作区中保持原有目录/复杂检验功能，并完成回归。",
       "requirement_ids": [
         "CRA-R001",
@@ -5455,6 +5563,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "f1fb3de5492d6223af0895602ce9393f7358fa8e26500a0f10810f149d1aea72"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W10",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "f1fb3de5492d6223af0895602ce9393f7358fa8e26500a0f10810f149d1aea72"
+          }
         }
       ],
       "completion_evidence": {
@@ -5476,7 +5596,7 @@
       "module_ids": [
         "M11"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "模板映射、旧问题与新发现分栏、选取式访视信、报告快照和track一致；草稿和实际提交分开。本轮还须满足 UX-A06；UX-A09；UX-A10 的正常产品验收。",
       "requirement_ids": [
         "CRA-R009",
@@ -5836,6 +5956,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "f807192039c8900f37ea6301c242d55a7fb68889197efb507df5d0bcef1b5e6a"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W11",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "f807192039c8900f37ea6301c242d55a7fb68889197efb507df5d0bcef1b5e6a"
+          }
         }
       ],
       "evidence": [
@@ -5867,10 +5999,12 @@
         "CRA-W11"
       ],
       "module_ids": [
-        "M05"
+        "M03",
+        "M05",
+        "M12"
       ],
-      "status": "verified",
-      "acceptance": "模拟前次报告→访前信→到中心复核→新受试者核查→报告→下一次接续全部完成；用户只需临床操作。本轮还须满足 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 的正常产品验收。",
+      "status": "in_progress",
+      "acceptance": "模拟前次报告→访前信→到中心复核→新受试者核查→报告→下一次接续全部完成；用户只需临床操作。本轮还须满足 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 的正常产品验收。 2026-12-18新增CRA-S41：从空白合成项目上传方案并提取入排清单，按已确认清单逐条核对文字可提取合成病历，显示来源、结果、原因和独立CRA复核；普通病历图片OCR和通用语义模型必须明确不可用。",
       "requirement_ids": [
         "CRA-R001",
         "CRA-R006",
@@ -5881,7 +6015,8 @@
         "CRA-R032",
         "CRA-R033",
         "CRA-R037",
-        "CRA-R045"
+        "CRA-R045",
+        "CRA-R046"
       ],
       "track": "v1a",
       "instruction_path": "plan/work_packages/CRA-W12.md",
@@ -5936,11 +6071,98 @@
           "path": "plan/WORKBENCH_USABILITY_20261108.md",
           "kind": "document",
           "purpose": "2026-11-08 approved blank-project workbench and two-visit acceptance input"
+        },
+        {
+          "path": "backend/cra_app/eligibility/contracts.py",
+          "kind": "code",
+          "purpose": "入排清单、逐条结果、证据和复核契约"
+        },
+        {
+          "path": "backend/cra_app/eligibility/extractor.py",
+          "kind": "code",
+          "purpose": "有明确章节/编号的确定性入排提取子集"
+        },
+        {
+          "path": "backend/cra_app/eligibility/evaluator.py",
+          "kind": "code",
+          "purpose": "病历来源匹配与区分状态"
+        },
+        {
+          "path": "backend/cra_app/eligibility/models.py",
+          "kind": "code",
+          "purpose": "清单、评估、结果和append-only复核历史"
+        },
+        {
+          "path": "backend/cra_app/eligibility/service.py",
+          "kind": "code",
+          "purpose": "授权、幂等、审计与持久化服务"
+        },
+        {
+          "path": "backend/cra_app/eligibility/api.py",
+          "kind": "code",
+          "purpose": "筛选期入排核对API"
+        },
+        {
+          "path": "migrations/versions/0013_eligibility_screening.py",
+          "kind": "migration",
+          "purpose": "筛选期入排核对数据表与历史约束"
+        },
+        {
+          "path": "web/src/features/eligibility/EligibilityScreeningWorkspace.tsx",
+          "kind": "code",
+          "purpose": "方案提取、病历上传、逐条结果和CRA复核页面"
+        },
+        {
+          "path": "web/src/features/eligibility/eligibility.css",
+          "kind": "code",
+          "purpose": "筛选核对页面样式"
+        },
+        {
+          "path": "tests/test_eligibility_matching.py",
+          "kind": "test",
+          "purpose": "提取匹配、未找到、单位和日期反例"
+        },
+        {
+          "path": "tests/integration/test_eligibility.py",
+          "kind": "test",
+          "purpose": "真实PostgreSQL/API持久化、幂等和权限"
+        },
+        {
+          "path": "tests/fixtures/eligibility/generate_fixtures.py",
+          "kind": "test",
+          "purpose": "纯合成方案和病历生成脚本"
+        },
+        {
+          "path": "tests/fixtures/eligibility/artifacts/synthetic_eligibility_protocol.docx",
+          "kind": "test",
+          "purpose": "合成入排方案"
+        },
+        {
+          "path": "tests/fixtures/eligibility/artifacts/synthetic_patient_record.txt",
+          "kind": "test",
+          "purpose": "合成文字病历"
+        },
+        {
+          "path": "web/tests/e2e/eligibility-screening.spec.ts",
+          "kind": "test",
+          "purpose": "空白项目真实浏览器入排核对路径"
+        },
+        {
+          "path": "plan/ELIGIBILITY_SCREENING_20261218.md",
+          "kind": "document",
+          "purpose": "2026-12-18筛选期入排需求与边界"
+        },
+        {
+          "path": "validation/ELIGIBILITY_SCREENING_ACCEPTANCE.md",
+          "kind": "document",
+          "purpose": "筛选期入排实际实现、测试和CI证据"
         }
       ],
       "contracts": [
         "完整流程使用真实API和临时PostgreSQL，不能只以静态前端mock证明持久化。",
-        "界面以服务端事实为准，不维护第二套问题完成算法。"
+        "界面以服务端事实为准，不维护第二套问题完成算法。",
+        "筛选期入排核对只消费M02授权方案和文字病历锚点；自动结果、CRA复核、来源和操作历史分开保存。",
+        "未找到不写成不符合；单位不一致、证据冲突、自由文本或模型不可用时保留需核实或无法自动核查。"
       ],
       "steps": [
         "串联已有服务和页面，保持现场先复核遗留再逐患者的常规顺序。",
@@ -5949,7 +6171,9 @@
         "刷新、重新登录、切中心及重试后状态正确，紧急入口不被普通顺序挡住。",
         "普通界面使用临床工作语言，必要技术详情放到来源或诊断详情中。",
         "串联iPad拍照/上传检验报告、电脑Excel核对和两端同一记录接续；弱网/中断恢复使用合成文件验证并说明离线边界。",
-        "按 plan/WORKBENCH_USABILITY_20261108.md 复用现有领域服务，完成 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10，逐批验证后继续下一批。"
+        "按 plan/WORKBENCH_USABILITY_20261108.md 复用现有领域服务，完成 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10，逐批验证后继续下一批。",
+        "在“访视前”和“本次监查”之间提供筛选核对；复用M02私有资料上传与锚点，保存可复用入排清单。",
+        "从空白合成项目通过真实浏览器上传方案、确认入排、上传文字病历、逐条查看原文依据并记录CRA复核；API反例和真实PostgreSQL同时验证。"
       ],
       "done_when": [
         "重开系统仍能找到同一问题的处理历史。",
@@ -5957,7 +6181,8 @@
         "四阶段共享事实而不是四套数据库。",
         "真实API端到端路径包含文件自动提取和Excel导入；provider真实验证缺口如实说明，mock成功不能代表识别性能。",
         "iPad端上传/查看/确认与电脑端Excel核对可在同一记录接续；刷新、重登、中断重试和换设备不丢业务状态。",
-        "UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 在实际 API、PostgreSQL、worker 和浏览器路径中通过；从空白合成项目完成两次连续监查时不得依赖预置业务项目。"
+        "UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 在实际 API、PostgreSQL、worker 和浏览器路径中通过；从空白合成项目完成两次连续监查时不得依赖预置业务项目。",
+        "CRA-S41在实际PostgreSQL、API、worker和Chromium路径通过：明确编号入排可提取复用，文字病历逐条给出符合/不符合/未找到/需核实/无法自动核查及原文位置；图片病历和通用语义模型不被冒充启用。"
       ],
       "not_in_scope": [
         "浏览器演示成功不能称真实临床用途已经验证。"
@@ -5976,7 +6201,8 @@
         "CRA-S35",
         "CRA-S36",
         "CRA-S39",
-        "CRA-S40"
+        "CRA-S40",
+        "CRA-S41"
       ],
       "verification": [
         {
@@ -6008,6 +6234,16 @@
           "command": "uv run --frozen pytest -q tests/integration/test_visit_continuity.py",
           "purpose": "持久化和接续",
           "availability": "available"
+        },
+        {
+          "command": "uv run --frozen pytest -q tests/test_eligibility_matching.py tests/integration/test_eligibility.py",
+          "availability": "available",
+          "purpose": "筛选期入排提取、病历逐条证据、反例与持久化"
+        },
+        {
+          "command": "npm --prefix web run test:e2e -- --project=chromium tests/e2e/eligibility-screening.spec.ts",
+          "availability": "available",
+          "purpose": "空白项目上传方案和病历的真实浏览器路径"
         }
       ],
       "phase_id": "P5",
@@ -6217,6 +6453,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "4747196a843047c3c30d2b50120500706d11f140b0db1c489dbb614a8eb513ce"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W12",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "4747196a843047c3c30d2b50120500706d11f140b0db1c489dbb614a8eb513ce"
+          }
         }
       ],
       "completion_evidence": {
@@ -6246,8 +6494,8 @@
       "module_ids": [
         "M14"
       ],
-      "status": "verified",
-      "acceptance": "逐能力给出40场景、独立样本/实际provider证据、关键错误、自动覆盖及人工负担和总耗时；未验证核心自动能力必须记录未达标，不能以人工版替代。本轮还须满足 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 的正常产品验收。",
+      "status": "in_progress",
+      "acceptance": "逐能力给出40场景、独立样本/实际provider证据、关键错误、自动覆盖及人工负担和总耗时；未验证核心自动能力必须记录未达标，不能以人工版替代。本轮还须满足 UX-A01；UX-A02；UX-A03；UX-A04；UX-A05；UX-A06；UX-A07；UX-A08；UX-A09；UX-A10 的正常产品验收。 2026-12-18将筛选期文字病历入排证据核对纳入CRA-S41；普通病历图片OCR和通用语义模型仍不作为已启用能力。",
       "requirement_ids": [
         "CRA-R035",
         "CRA-R037",
@@ -6362,7 +6610,8 @@
         "CRA-S37",
         "CRA-S38",
         "CRA-S39",
-        "CRA-S40"
+        "CRA-S40",
+        "CRA-S41"
       ],
       "verification": [
         {
@@ -6549,6 +6798,18 @@
             "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
             "subject_digest": "157ca72db73354729abd13dd544a98a3d6ad90b17ca9dd3c7978045b45dcf4f2"
           }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W13",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "157ca72db73354729abd13dd544a98a3d6ad90b17ca9dd3c7978045b45dcf4f2"
+          }
         }
       ]
     },
@@ -6562,7 +6823,7 @@
         "M08",
         "M12"
       ],
-      "status": "verified",
+      "status": "in_progress",
       "acceptance": "V1B在W08已有自动读取基础上扩展难版式/图像，沿用同一字段、匹配和比较；按关键错误与总负担实测决定支持范围。本轮还须在模板驱动监查工作区中保持原有目录/复杂检验功能，并完成回归。",
       "requirement_ids": [
         "CRA-R013",
@@ -6808,6 +7069,18 @@
             "GitHub Actions https://github.com/pyzz58/gpt-recommendations/actions/runs/42462436237；cra-w14 在本机空白合成项目、项目/中心浏览器创建、模板章节问句集中配置与复用、逐项核查、EDC/检验核对、问题关联、报告回填和两次监查接续后的绑定源码上通过专属job；被测提交bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549。"
           ],
           "completion_evidence": {
+            "kind": "github_actions",
+            "profile_id": "CRA-W14",
+            "run_id": 42462436237,
+            "tested_commit": "bbcb96440fb94e7eb7b9f7f94a93f1ea2a77e549",
+            "subject_digest": "06943e7339c9e7da82005bf1531e3d53b1e1e2befcdd625232d1812eec97049c"
+          }
+        },
+        {
+          "recorded_status": "in_progress",
+          "recorded_at": "2026-12-18",
+          "reason": "2026-12-18 screening eligibility feature changes shared application, documents, migration, API/OpenAPI, frontend, fixtures and tests; reopen for task-specific regression and source-bound CI.",
+          "previous_completion_evidence": {
             "kind": "github_actions",
             "profile_id": "CRA-W14",
             "run_id": 42462436237,

@@ -100,6 +100,26 @@ export type VisitReviewBoardView =
   components["schemas"]["VisitReviewBoardView"];
 export type MonitoringReviewItemView =
   components["schemas"]["MonitoringReviewItemView"];
+export type EligibilityPreviewView =
+  components["schemas"]["EligibilityPreviewView"];
+export type EligibilityMatrixView =
+  components["schemas"]["EligibilityMatrixView"];
+export type EligibilityAssessmentView =
+  components["schemas"]["EligibilityAssessmentView"];
+export type EligibilityResultView =
+  components["schemas"]["EligibilityResultView"];
+export type EligibilityHistoryView =
+  components["schemas"]["EligibilityHistoryView"];
+
+export type EligibilityAssessmentSummaryView = {
+  id: string;
+  matrix_id: string;
+  record_document_version_id: string;
+  summary_status: string;
+  summary_text: string;
+  created_by: string;
+  created_at: string;
+};
 
 type ErrorEnvelope = {
   error?: {
@@ -905,6 +925,118 @@ export function uploadDocument(
       "X-CSRF-Token": csrfToken()
     }
   });
+}
+
+export function previewEligibility(
+  versionId: string
+): Promise<EligibilityPreviewView> {
+  return request<EligibilityPreviewView>(
+    `/api/v1/document-versions/${versionId}/eligibility-preview`,
+    {
+      method: "POST",
+      headers: { "X-CSRF-Token": csrfToken() }
+    }
+  );
+}
+
+export function createEligibilityMatrix(values: {
+  sourceDocumentVersionId: string;
+  title: string;
+  idempotencyKey: string;
+}): Promise<EligibilityMatrixView> {
+  return request<EligibilityMatrixView>("/api/v1/eligibility-matrices", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": csrfToken()
+    },
+    body: JSON.stringify({
+      expected_revision: 0,
+      idempotency_key: values.idempotencyKey,
+      source_document_version_id: values.sourceDocumentVersionId,
+      title: values.title
+    })
+  });
+}
+
+export function getEligibilityMatrices(
+  studyId: string,
+  siteId: string
+): Promise<EligibilityMatrixView[]> {
+  return request<EligibilityMatrixView[]>(
+    `/api/v1/eligibility-matrices?study_id=${encodeURIComponent(studyId)}&site_id=${encodeURIComponent(siteId)}`
+  );
+}
+
+export function createEligibilityAssessment(values: {
+  matrixId: string;
+  recordDocumentVersionId: string;
+  idempotencyKey: string;
+}): Promise<EligibilityAssessmentView> {
+  return request<EligibilityAssessmentView>(
+    "/api/v1/eligibility-assessments",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken()
+      },
+      body: JSON.stringify({
+        expected_revision: 0,
+        idempotency_key: values.idempotencyKey,
+        matrix_id: values.matrixId,
+        record_document_version_id: values.recordDocumentVersionId
+      })
+    }
+  );
+}
+
+export function getEligibilityAssessments(
+  studyId: string,
+  siteId: string
+): Promise<EligibilityAssessmentSummaryView[]> {
+  return request<EligibilityAssessmentSummaryView[]>(
+    `/api/v1/eligibility-assessments?study_id=${encodeURIComponent(studyId)}&site_id=${encodeURIComponent(siteId)}`
+  );
+}
+
+export function getEligibilityAssessment(
+  assessmentId: string
+): Promise<EligibilityAssessmentView> {
+  return request<EligibilityAssessmentView>(
+    `/api/v1/eligibility-assessments/${assessmentId}`
+  );
+}
+
+export function reviewEligibilityResult(
+  result: EligibilityResultView,
+  values: {
+    decision: "confirmed" | "changed" | "needs_clarification";
+    finalOutcome?: string | null;
+    note?: string;
+    idempotencyKey: string;
+  }
+): Promise<EligibilityResultView> {
+  return request<EligibilityResultView>(
+    `/api/v1/eligibility-results/${result.id}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken()
+      },
+      body: JSON.stringify({
+        expected_revision: result.revision,
+        idempotency_key: values.idempotencyKey,
+        decision: values.decision,
+        final_outcome:
+          values.decision === "changed"
+            ? values.finalOutcome ?? "needs_review"
+            : null,
+        note: values.note || null
+      })
+    }
+  );
 }
 
 export function getRules(

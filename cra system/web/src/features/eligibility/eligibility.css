@@ -1,0 +1,338 @@
+.eligibility-workspace {
+  gap: 18px;
+}
+
+.eligibility-section {
+  display: grid;
+  gap: 18px;
+}
+
+.eligibility-step-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.eligibility-step-heading h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.eligibility-step-heading p {
+  margin: 0;
+  color: #5e6d66;
+}
+
+.step-number {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #214d3b;
+  color: white;
+  font-weight: 800;
+}
+
+.eligibility-two-column {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(300px, 1.1fr);
+  gap: 18px;
+}
+
+.eligibility-source-box,
+.eligibility-preview,
+.eligibility-summary-card,
+.eligibility-review-toolbar {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #dbe5df;
+  border-radius: 16px;
+  background: #f8fbf9;
+}
+
+.eligibility-source-box label,
+.eligibility-preview label,
+.eligibility-review-toolbar label,
+.eligibility-review form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+
+.eligibility-source-box select,
+.eligibility-preview input,
+.eligibility-review-toolbar select,
+.eligibility-review select,
+.eligibility-review textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c7d6ce;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+}
+
+.eligibility-source-box a {
+  color: #1b6449;
+  font-weight: 700;
+}
+
+.eligibility-preview-title,
+.eligibility-result-heading,
+.eligibility-pdf-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.eligibility-preview-title h3,
+.eligibility-result-heading h4 {
+  margin: 3px 0 0;
+}
+
+.eligibility-criteria-list,
+.eligibility-result-list {
+  display: grid;
+  gap: 12px;
+}
+
+.eligibility-criterion,
+.eligibility-result-card {
+  padding: 16px;
+  border: 1px solid #d9e3de;
+  border-radius: 14px;
+  background: white;
+}
+
+.eligibility-criterion-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.eligibility-criterion p,
+.eligibility-result-card p {
+  margin: 10px 0 6px;
+}
+
+.eligibility-criterion small,
+.eligibility-criterion-source,
+.eligibility-note {
+  color: #5e6d66;
+  line-height: 1.55;
+}
+
+.outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  background: #edf1ef;
+  color: #435148;
+}
+
+.outcome-badge.inclusion,
+.outcome-badge.met {
+  background: #e0f3e9;
+  color: #14563e;
+}
+
+.outcome-badge.exclusion,
+.outcome-badge.not-met {
+  background: #fbe4df;
+  color: #8b2d1f;
+}
+
+.outcome-badge.not-found {
+  background: #fff0d3;
+  color: #7a5200;
+}
+
+.outcome-badge.review {
+  background: #e8eaf9;
+  color: #3f4887;
+}
+
+.eligibility-status-stack {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.review-state {
+  color: #5b6b63;
+}
+
+.review-state.confirmed {
+  color: #176247;
+}
+
+.review-state.needs_clarification {
+  color: #8b2d1f;
+}
+
+.eligibility-reason {
+  color: #22372e;
+  line-height: 1.6;
+}
+
+.eligibility-evidence-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #cfdcd5;
+}
+
+.eligibility-evidence-list h5 {
+  margin: 0;
+}
+
+.eligibility-evidence-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f2f7f4;
+}
+
+.eligibility-evidence-item > div {
+  display: grid;
+  gap: 4px;
+}
+
+.eligibility-evidence-item q {
+  quotes: "“" "”";
+  color: #253a31;
+}
+
+.eligibility-evidence-item small {
+  color: #596c62;
+}
+
+.eligibility-no-evidence {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff7e8;
+  color: #694d0e;
+}
+
+.eligibility-review {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e3ebe7;
+}
+
+.eligibility-review summary {
+  cursor: pointer;
+  color: #1b6449;
+  font-weight: 750;
+}
+
+.eligibility-review form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.eligibility-review form label:last-of-type {
+  grid-column: 1 / -1;
+}
+
+.eligibility-review form button {
+  justify-self: start;
+}
+
+.eligibility-summary-card {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  background: #f5faf7;
+}
+
+.eligibility-summary-card.not_met_candidate {
+  border-color: #e9b8ae;
+  background: #fff7f5;
+}
+
+.eligibility-summary-card.evidence_gap {
+  border-color: #ecd59d;
+  background: #fffaf0;
+}
+
+.eligibility-summary-card h3 {
+  margin: 3px 0 8px;
+  font-size: 24px;
+}
+
+.eligibility-count-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.eligibility-count-grid span {
+  display: grid;
+  gap: 3px;
+  padding: 10px;
+  border-radius: 12px;
+  background: white;
+  color: #5b6b63;
+  font-size: 12px;
+}
+
+.eligibility-count-grid strong {
+  color: #183b2e;
+  font-size: 22px;
+}
+
+.eligibility-review-toolbar {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.eligibility-pdf-panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #d6e1db;
+  border-radius: 16px;
+  background: #f4f8f6;
+}
+
+@media (max-width: 1060px) {
+  .eligibility-two-column,
+  .eligibility-summary-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .eligibility-preview-title,
+  .eligibility-result-heading,
+  .eligibility-pdf-heading,
+  .eligibility-evidence-item {
+    flex-direction: column;
+  }
+
+  .eligibility-status-stack {
+    justify-items: start;
+  }
+
+  .eligibility-review form,
+  .eligibility-review-toolbar,
+  .eligibility-count-grid {
+    grid-template-columns: 1fr;
+  }
+}

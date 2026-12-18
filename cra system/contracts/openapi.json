@@ -3072,6 +3072,75 @@
         "title": "CreateDraftCommand",
         "type": "object"
       },
+      "CreateEligibilityAssessmentCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "const": 0,
+            "default": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "matrix_id": {
+            "format": "uuid",
+            "title": "Matrix Id",
+            "type": "string"
+          },
+          "record_document_version_id": {
+            "format": "uuid",
+            "title": "Record Document Version Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "matrix_id",
+          "record_document_version_id"
+        ],
+        "title": "CreateEligibilityAssessmentCommand",
+        "type": "object"
+      },
+      "CreateEligibilityMatrixCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "const": 0,
+            "default": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "source_document_version_id": {
+            "format": "uuid",
+            "title": "Source Document Version Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "source_document_version_id",
+          "title"
+        ],
+        "title": "CreateEligibilityMatrixCommand",
+        "type": "object"
+      },
       "CreateExportCommand": {
         "additionalProperties": false,
         "properties": {
@@ -4054,6 +4123,150 @@
           "mapping"
         ],
         "title": "CreateTemplateVersionCommand",
+        "type": "object"
+      },
+      "CriterionDefinition": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Aliases",
+            "type": "array"
+          },
+          "criterion_key": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Criterion Key",
+            "type": "string"
+          },
+          "expected_value": {
+            "title": "Expected Value"
+          },
+          "expected_values": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Expected Values",
+            "type": "array"
+          },
+          "field_label": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field Label"
+          },
+          "kind": {
+            "enum": [
+              "inclusion",
+              "exclusion"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "parser_note": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parser Note"
+          },
+          "parser_status": {
+            "enum": [
+              "ready",
+              "manual_review"
+            ],
+            "title": "Parser Status",
+            "type": "string"
+          },
+          "source_anchor_key": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Source Anchor Key",
+            "type": "string"
+          },
+          "source_locator": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Source Locator",
+            "type": "string"
+          },
+          "source_quote": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Source Quote",
+            "type": "string"
+          },
+          "statement": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Statement",
+            "type": "string"
+          },
+          "strategy": {
+            "enum": [
+              "numeric",
+              "list",
+              "diagnosis",
+              "prior_therapy",
+              "pregnancy_or_lactation",
+              "consent_timing",
+              "consent_signed",
+              "manual"
+            ],
+            "title": "Strategy",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          }
+        },
+        "required": [
+          "criterion_key",
+          "kind",
+          "statement",
+          "source_anchor_key",
+          "source_locator",
+          "source_quote",
+          "parser_status",
+          "strategy"
+        ],
+        "title": "CriterionDefinition",
         "type": "object"
       },
       "DependencyState": {
@@ -5586,6 +5799,485 @@
         "title": "EDCWorkbookMapping",
         "type": "object"
       },
+      "EligibilityAssessmentSummaryView": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "matrix_id": {
+            "format": "uuid",
+            "title": "Matrix Id",
+            "type": "string"
+          },
+          "record_document_version_id": {
+            "format": "uuid",
+            "title": "Record Document Version Id",
+            "type": "string"
+          },
+          "summary_status": {
+            "title": "Summary Status",
+            "type": "string"
+          },
+          "summary_text": {
+            "title": "Summary Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "matrix_id",
+          "record_document_version_id",
+          "summary_status",
+          "summary_text",
+          "created_by",
+          "created_at"
+        ],
+        "title": "EligibilityAssessmentSummaryView",
+        "type": "object"
+      },
+      "EligibilityAssessmentView": {
+        "properties": {
+          "automatic_completion_allowed": {
+            "default": false,
+            "title": "Automatic Completion Allowed",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "matrix_id": {
+            "format": "uuid",
+            "title": "Matrix Id",
+            "type": "string"
+          },
+          "provider_name": {
+            "title": "Provider Name",
+            "type": "string"
+          },
+          "provider_version": {
+            "title": "Provider Version",
+            "type": "string"
+          },
+          "record_document_version_id": {
+            "format": "uuid",
+            "title": "Record Document Version Id",
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/EligibilityResultView"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "site_id": {
+            "format": "uuid",
+            "title": "Site Id",
+            "type": "string"
+          },
+          "study_id": {
+            "format": "uuid",
+            "title": "Study Id",
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "title": "Summary",
+            "type": "object"
+          },
+          "summary_status": {
+            "title": "Summary Status",
+            "type": "string"
+          },
+          "summary_text": {
+            "title": "Summary Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "study_id",
+          "site_id",
+          "matrix_id",
+          "record_document_version_id",
+          "provider_name",
+          "provider_version",
+          "summary_status",
+          "summary_text",
+          "summary",
+          "revision",
+          "created_by",
+          "created_at",
+          "results"
+        ],
+        "title": "EligibilityAssessmentView",
+        "type": "object"
+      },
+      "EligibilityHistoryView": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor_id": {
+            "title": "Actor Id",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "ordinal": {
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ordinal",
+          "actor_id",
+          "action",
+          "details",
+          "recorded_at"
+        ],
+        "title": "EligibilityHistoryView",
+        "type": "object"
+      },
+      "EligibilityMatrixView": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": "string"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionDefinition"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "provider_name": {
+            "title": "Provider Name",
+            "type": "string"
+          },
+          "provider_version": {
+            "title": "Provider Version",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "site_id": {
+            "format": "uuid",
+            "title": "Site Id",
+            "type": "string"
+          },
+          "source_document_version_id": {
+            "format": "uuid",
+            "title": "Source Document Version Id",
+            "type": "string"
+          },
+          "study_id": {
+            "format": "uuid",
+            "title": "Study Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "study_id",
+          "site_id",
+          "source_document_version_id",
+          "title",
+          "criteria",
+          "warnings",
+          "provider_name",
+          "provider_version",
+          "revision",
+          "created_by",
+          "created_at"
+        ],
+        "title": "EligibilityMatrixView",
+        "type": "object"
+      },
+      "EligibilityPreviewView": {
+        "properties": {
+          "automatic_completion_allowed": {
+            "default": false,
+            "title": "Automatic Completion Allowed",
+            "type": "boolean"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionDefinition"
+            },
+            "title": "Criteria",
+            "type": "array"
+          },
+          "exclusion_count": {
+            "title": "Exclusion Count",
+            "type": "integer"
+          },
+          "inclusion_count": {
+            "title": "Inclusion Count",
+            "type": "integer"
+          },
+          "protocol_title": {
+            "title": "Protocol Title",
+            "type": "string"
+          },
+          "provider_name": {
+            "title": "Provider Name",
+            "type": "string"
+          },
+          "provider_version": {
+            "title": "Provider Version",
+            "type": "string"
+          },
+          "site_id": {
+            "format": "uuid",
+            "title": "Site Id",
+            "type": "string"
+          },
+          "source_document_version_id": {
+            "format": "uuid",
+            "title": "Source Document Version Id",
+            "type": "string"
+          },
+          "study_id": {
+            "format": "uuid",
+            "title": "Study Id",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "source_document_version_id",
+          "study_id",
+          "site_id",
+          "protocol_title",
+          "provider_name",
+          "provider_version",
+          "inclusion_count",
+          "exclusion_count",
+          "criteria",
+          "warnings"
+        ],
+        "title": "EligibilityPreviewView",
+        "type": "object"
+      },
+      "EligibilityResultView": {
+        "properties": {
+          "assessment_id": {
+            "format": "uuid",
+            "title": "Assessment Id",
+            "type": "string"
+          },
+          "criterion_key": {
+            "title": "Criterion Key",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceReference"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/EligibilityHistoryView"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "ordinal": {
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "reason_code": {
+            "title": "Reason Code",
+            "type": "string"
+          },
+          "reason_text": {
+            "title": "Reason Text",
+            "type": "string"
+          },
+          "review_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Note"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          },
+          "reviewed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed At"
+          },
+          "reviewed_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By"
+          },
+          "reviewed_outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed Outcome"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "source_anchor_key": {
+            "title": "Source Anchor Key",
+            "type": "string"
+          },
+          "source_locator": {
+            "title": "Source Locator",
+            "type": "string"
+          },
+          "source_quote": {
+            "title": "Source Quote",
+            "type": "string"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "assessment_id",
+          "ordinal",
+          "criterion_key",
+          "kind",
+          "statement",
+          "source_locator",
+          "source_anchor_key",
+          "source_quote",
+          "outcome",
+          "reason_code",
+          "reason_text",
+          "evidence",
+          "review_status",
+          "reviewed_outcome",
+          "review_note",
+          "reviewed_by",
+          "reviewed_at",
+          "revision",
+          "history"
+        ],
+        "title": "EligibilityResultView",
+        "type": "object"
+      },
       "EvaluateVisitRequirementsCommand": {
         "additionalProperties": false,
         "properties": {
@@ -5660,6 +6352,91 @@
           "result"
         ],
         "title": "EvaluationResult",
+        "type": "object"
+      },
+      "EvidenceReference": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor_key": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Anchor Key",
+            "type": "string"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          },
+          "extracted_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Value"
+          },
+          "extraction_note": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extraction Note"
+          },
+          "locator": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Locator",
+            "type": "string"
+          },
+          "page_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Number"
+          },
+          "quote": {
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "section_path": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Section Path",
+            "type": "array"
+          }
+        },
+        "required": [
+          "anchor_key",
+          "quote",
+          "locator"
+        ],
+        "title": "EvidenceReference",
         "type": "object"
       },
       "ExtractRuleCommand": {
@@ -9616,6 +10393,68 @@
           "revision"
         ],
         "title": "ReviewBindingView",
+        "type": "object"
+      },
+      "ReviewEligibilityResultCommand": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "confirmed",
+              "changed",
+              "needs_clarification"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "expected_revision": {
+            "minimum": 1.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "final_outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "met",
+                  "not_met",
+                  "not_found",
+                  "needs_review",
+                  "manual_review"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Outcome"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "idempotency_key",
+          "decision"
+        ],
+        "title": "ReviewEligibilityResultCommand",
         "type": "object"
       },
       "ReviewHistoryView": {
@@ -14841,6 +15680,65 @@
         ]
       }
     },
+    "/api/v1/document-versions/{version_id}/eligibility-preview": {
+      "post": {
+        "operationId": "preview_eligibility_api_v1_document_versions__version_id__eligibility_preview_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityPreviewView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview Eligibility",
+        "tags": [
+          "eligibility-screening"
+        ]
+      }
+    },
     "/api/v1/document-versions/{version_id}/review-template-preview": {
       "post": {
         "operationId": "preview_review_template_api_v1_document_versions__version_id__review_template_preview_post",
@@ -15228,6 +16126,346 @@
         "summary": "Lookup Edc Snapshot",
         "tags": [
           "edc-import"
+        ]
+      }
+    },
+    "/api/v1/eligibility-assessments": {
+      "get": {
+        "operationId": "list_eligibility_assessments_api_v1_eligibility_assessments_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Study Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Site Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EligibilityAssessmentSummaryView"
+                  },
+                  "title": "Response List Eligibility Assessments Api V1 Eligibility Assessments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Eligibility Assessments",
+        "tags": [
+          "eligibility-screening"
+        ]
+      },
+      "post": {
+        "operationId": "create_eligibility_assessment_api_v1_eligibility_assessments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEligibilityAssessmentCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityAssessmentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Eligibility Assessment",
+        "tags": [
+          "eligibility-screening"
+        ]
+      }
+    },
+    "/api/v1/eligibility-assessments/{assessment_id}": {
+      "get": {
+        "operationId": "get_eligibility_assessment_api_v1_eligibility_assessments__assessment_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assessment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Assessment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityAssessmentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Eligibility Assessment",
+        "tags": [
+          "eligibility-screening"
+        ]
+      }
+    },
+    "/api/v1/eligibility-matrices": {
+      "get": {
+        "operationId": "list_eligibility_matrices_api_v1_eligibility_matrices_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "study_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Study Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Site Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/EligibilityMatrixView"
+                  },
+                  "title": "Response List Eligibility Matrices Api V1 Eligibility Matrices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Eligibility Matrices",
+        "tags": [
+          "eligibility-screening"
+        ]
+      },
+      "post": {
+        "operationId": "create_eligibility_matrix_api_v1_eligibility_matrices_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEligibilityMatrixCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityMatrixView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Eligibility Matrix",
+        "tags": [
+          "eligibility-screening"
+        ]
+      }
+    },
+    "/api/v1/eligibility-results/{result_id}": {
+      "patch": {
+        "operationId": "review_eligibility_result_api_v1_eligibility_results__result_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Csrf-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewEligibilityResultCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityResultView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review Eligibility Result",
+        "tags": [
+          "eligibility-screening"
         ]
       }
     },

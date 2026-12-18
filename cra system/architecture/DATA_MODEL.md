@@ -212,3 +212,14 @@ W12不新增业务表。`MonitoringVisit.stage/status/revision`作为导航状�
 - `monitoring_review_history`：核查记录变更的append-only历史和操作者/时间。
 
 模板项只是待核查问题，不自动成为Issue。模板更新形成新的M02版本和新配置；已签发报告仍保留旧模板/内容快照。核查状态与覆盖、Issue/Action、比较和报告状态分开保存，报告组合当前核查记录时增加明确的模板回填区。
+
+## 18. 筛选期入排证据核对
+
+迁移`0013_eligibility_screening`增加：
+
+- `eligibility_matrices`：项目/中心、M02方案版本、确认清单JSON、提取provider/版本、警告和revision；同一方案版本在当前中心只保留一个确认清单。
+- `eligibility_assessments`：清单、上传病历版本、摘要状态/文本、计数和提取/评估provider；不保存最终入组决定。
+- `eligibility_results`：逐条稳定键、入选/排除类型、标准原文/来源、自动outcome/reason、病历evidence JSON、CRA复核状态/最终outcome/说明和revision。
+- `eligibility_result_history`：评估与每次CRA复核的append-only历史；PostgreSQL触发器禁止更新或删除。
+
+`manual_review`、`not_found`、`needs_review`和`not_met`分开存储；单位不一致和冲突不自动归一。方案/病历原文件仍由M02私有存储和`source_anchors`拥有，本模块只保存授权范围内的快照引用。

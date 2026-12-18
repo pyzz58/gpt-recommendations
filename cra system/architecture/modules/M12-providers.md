@@ -1,12 +1,12 @@
 # M12 模型、OCR与检索接入
 
-版本：8；状态：W03统一端口/OCR探测、W04确定性规则提取、W08基础检验读取、W09受限安全解释及W14复杂扫描/JPEG增强已实现；尚未完成真实资料与临床用途验证。代码位置：`backend/cra_app/providers/`。
+版本：9；状态：W03统一端口/OCR探测、W04确定性规则提取、W08基础检验读取、W09受限安全解释及W14复杂扫描/JPEG增强已实现；2026-12-18增加有锚点筛选期入排子集；尚未完成真实资料与临床用途验证。代码位置：`backend/cra_app/providers/`、`backend/cra_app/eligibility/`。
 
 ## 对应理论和任务
 
-理论：CRA-R035、CRA-R036、CRA-R038。完整内容及出处见[理论清单](../../theory/REQUIREMENTS.md)与[对照表](../../traceability/INDEX.md)。
+理论：CRA-R035、CRA-R036、CRA-R038、CRA-R046。完整内容及出处见[理论清单](../../theory/REQUIREMENTS.md)与[对照表](../../traceability/INDEX.md)。
 
-工作包：CRA-W03、CRA-W04、CRA-W08、CRA-W09、CRA-W14。验收场景：CRA-S02、CRA-S22、CRA-S30、CRA-S39。依赖模块：M01、M02。
+工作包：CRA-W03、CRA-W04、CRA-W08、CRA-W09、CRA-W14、CRA-W12。验收场景：CRA-S02、CRA-S22、CRA-S30、CRA-S39、CRA-S41。依赖模块：M01、M02。
 
 ## 输入、输出和负责的数据
 
@@ -69,3 +69,7 @@ W03先探测兼容与资源，必要时隔离识别环境，W04/W08/W09实际pro
 ## W14实现记录
 
 `RoutedLabProvider`继续作为唯一RecognizeLab适配入口，JPEG返回明确的`clear_printed_jpeg`格式，扫描PDF使用`scanned_pdf`。新增独立合成评估样本和`evaluate_complex_labs`入口；Docling 2.145.0实际读取两页扫描与0.5度旋转JPEG，输出坐标、provider/model及完整锁哈希。该增强不改变业务事实、确认、问题或报告格式，见[OCR_EVALUATION](../../validation/OCR_EVALUATION.md)。
+
+## 2026-12-18筛选期确定性provider
+
+`anchored-eligibility-subset`只消费W03真实锚点，提取明确标题、编号和已声明原子形式；`deterministic-eligibility-evaluator`只对病历原句做数值、列表、日期顺序、明确否定/肯定和直接文字匹配。单位缺失、单位不一致、多个冲突值、自由文本或缺少模型时不产生确定性结论。该provider不扩展检验OCR入口，能力接口同时声明普通病历图片OCR和自由文本入排语义模型未启用。

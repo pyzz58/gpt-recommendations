@@ -293,6 +293,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/document-versions/{version_id}/eligibility-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Eligibility */
+        post: operations["preview_eligibility_api_v1_document_versions__version_id__eligibility_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/document-versions/{version_id}/review-template-preview": {
         parameters: {
             query?: never;
@@ -394,6 +411,76 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eligibility-assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Eligibility Assessments */
+        get: operations["list_eligibility_assessments_api_v1_eligibility_assessments_get"];
+        put?: never;
+        /** Create Eligibility Assessment */
+        post: operations["create_eligibility_assessment_api_v1_eligibility_assessments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eligibility-assessments/{assessment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Eligibility Assessment */
+        get: operations["get_eligibility_assessment_api_v1_eligibility_assessments__assessment_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eligibility-matrices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Eligibility Matrices */
+        get: operations["list_eligibility_matrices_api_v1_eligibility_matrices_get"];
+        put?: never;
+        /** Create Eligibility Matrix */
+        post: operations["create_eligibility_matrix_api_v1_eligibility_matrices_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/eligibility-results/{result_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Review Eligibility Result */
+        patch: operations["review_eligibility_result_api_v1_eligibility_results__result_id__patch"];
         trace?: never;
     };
     "/api/v1/exports": {
@@ -2887,6 +2974,45 @@ export interface components {
             /** Title */
             title?: string | null;
         };
+        /** CreateEligibilityAssessmentCommand */
+        CreateEligibilityAssessmentCommand: {
+            /**
+             * Expected Revision
+             * @default 0
+             * @constant
+             */
+            expected_revision: 0;
+            /** Idempotency Key */
+            idempotency_key: string;
+            /**
+             * Matrix Id
+             * Format: uuid
+             */
+            matrix_id: string;
+            /**
+             * Record Document Version Id
+             * Format: uuid
+             */
+            record_document_version_id: string;
+        };
+        /** CreateEligibilityMatrixCommand */
+        CreateEligibilityMatrixCommand: {
+            /**
+             * Expected Revision
+             * @default 0
+             * @constant
+             */
+            expected_revision: 0;
+            /** Idempotency Key */
+            idempotency_key: string;
+            /**
+             * Source Document Version Id
+             * Format: uuid
+             */
+            source_document_version_id: string;
+            /** Title */
+            title: string;
+        };
         /** CreateExportCommand */
         CreateExportCommand: {
             /**
@@ -3283,6 +3409,48 @@ export interface components {
             source_document_version_id: string;
             /** Title */
             title: string;
+        };
+        /** CriterionDefinition */
+        CriterionDefinition: {
+            /** Aliases */
+            aliases?: string[];
+            /** Criterion Key */
+            criterion_key: string;
+            /** Expected Value */
+            expected_value?: unknown;
+            /** Expected Values */
+            expected_values?: string[];
+            /** Field Label */
+            field_label?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "inclusion" | "exclusion";
+            /** Operator */
+            operator?: string | null;
+            /** Parser Note */
+            parser_note?: string | null;
+            /**
+             * Parser Status
+             * @enum {string}
+             */
+            parser_status: "ready" | "manual_review";
+            /** Source Anchor Key */
+            source_anchor_key: string;
+            /** Source Locator */
+            source_locator: string;
+            /** Source Quote */
+            source_quote: string;
+            /** Statement */
+            statement: string;
+            /**
+             * Strategy
+             * @enum {string}
+             */
+            strategy: "numeric" | "list" | "diagnosis" | "prior_therapy" | "pregnancy_or_lactation" | "consent_timing" | "consent_signed" | "manual";
+            /** Unit */
+            unit?: string | null;
         };
         /** DependencyState */
         DependencyState: {
@@ -3848,6 +4016,246 @@ export interface components {
                 [key: string]: components["schemas"]["EDCSheetMapping"];
             };
         };
+        /** EligibilityAssessmentSummaryView */
+        EligibilityAssessmentSummaryView: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Matrix Id
+             * Format: uuid
+             */
+            matrix_id: string;
+            /**
+             * Record Document Version Id
+             * Format: uuid
+             */
+            record_document_version_id: string;
+            /** Summary Status */
+            summary_status: string;
+            /** Summary Text */
+            summary_text: string;
+        };
+        /** EligibilityAssessmentView */
+        EligibilityAssessmentView: {
+            /**
+             * Automatic Completion Allowed
+             * @default false
+             */
+            automatic_completion_allowed: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Matrix Id
+             * Format: uuid
+             */
+            matrix_id: string;
+            /** Provider Name */
+            provider_name: string;
+            /** Provider Version */
+            provider_version: string;
+            /**
+             * Record Document Version Id
+             * Format: uuid
+             */
+            record_document_version_id: string;
+            /** Results */
+            results: components["schemas"]["EligibilityResultView"][];
+            /** Revision */
+            revision: number;
+            /**
+             * Site Id
+             * Format: uuid
+             */
+            site_id: string;
+            /**
+             * Study Id
+             * Format: uuid
+             */
+            study_id: string;
+            /** Summary */
+            summary: {
+                [key: string]: unknown;
+            };
+            /** Summary Status */
+            summary_status: string;
+            /** Summary Text */
+            summary_text: string;
+        };
+        /** EligibilityHistoryView */
+        EligibilityHistoryView: {
+            /** Action */
+            action: string;
+            /** Actor Id */
+            actor_id: string;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Ordinal */
+            ordinal: number;
+            /**
+             * Recorded At
+             * Format: date-time
+             */
+            recorded_at: string;
+        };
+        /** EligibilityMatrixView */
+        EligibilityMatrixView: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string;
+            /** Criteria */
+            criteria: components["schemas"]["CriterionDefinition"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Provider Name */
+            provider_name: string;
+            /** Provider Version */
+            provider_version: string;
+            /** Revision */
+            revision: number;
+            /**
+             * Site Id
+             * Format: uuid
+             */
+            site_id: string;
+            /**
+             * Source Document Version Id
+             * Format: uuid
+             */
+            source_document_version_id: string;
+            /**
+             * Study Id
+             * Format: uuid
+             */
+            study_id: string;
+            /** Title */
+            title: string;
+            /** Warnings */
+            warnings: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** EligibilityPreviewView */
+        EligibilityPreviewView: {
+            /**
+             * Automatic Completion Allowed
+             * @default false
+             */
+            automatic_completion_allowed: boolean;
+            /** Criteria */
+            criteria: components["schemas"]["CriterionDefinition"][];
+            /** Exclusion Count */
+            exclusion_count: number;
+            /** Inclusion Count */
+            inclusion_count: number;
+            /** Protocol Title */
+            protocol_title: string;
+            /** Provider Name */
+            provider_name: string;
+            /** Provider Version */
+            provider_version: string;
+            /**
+             * Site Id
+             * Format: uuid
+             */
+            site_id: string;
+            /**
+             * Source Document Version Id
+             * Format: uuid
+             */
+            source_document_version_id: string;
+            /**
+             * Study Id
+             * Format: uuid
+             */
+            study_id: string;
+            /** Warnings */
+            warnings: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** EligibilityResultView */
+        EligibilityResultView: {
+            /**
+             * Assessment Id
+             * Format: uuid
+             */
+            assessment_id: string;
+            /** Criterion Key */
+            criterion_key: string;
+            /** Evidence */
+            evidence: components["schemas"]["EvidenceReference"][];
+            /** History */
+            history: components["schemas"]["EligibilityHistoryView"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Ordinal */
+            ordinal: number;
+            /** Outcome */
+            outcome: string;
+            /** Reason Code */
+            reason_code: string;
+            /** Reason Text */
+            reason_text: string;
+            /** Review Note */
+            review_note: string | null;
+            /** Review Status */
+            review_status: string;
+            /** Reviewed At */
+            reviewed_at: string | null;
+            /** Reviewed By */
+            reviewed_by: string | null;
+            /** Reviewed Outcome */
+            reviewed_outcome: string | null;
+            /** Revision */
+            revision: number;
+            /** Source Anchor Key */
+            source_anchor_key: string;
+            /** Source Locator */
+            source_locator: string;
+            /** Source Quote */
+            source_quote: string;
+            /** Statement */
+            statement: string;
+        };
         /** EvaluateVisitRequirementsCommand */
         EvaluateVisitRequirementsCommand: {
             /**
@@ -3878,6 +4286,25 @@ export interface components {
              * @enum {string}
              */
             result: "true" | "false" | "unknown";
+        };
+        /** EvidenceReference */
+        EvidenceReference: {
+            /** Anchor Key */
+            anchor_key: string;
+            /** Bbox */
+            bbox?: number[] | null;
+            /** Extracted Value */
+            extracted_value?: string | null;
+            /** Extraction Note */
+            extraction_note?: string | null;
+            /** Locator */
+            locator: string;
+            /** Page Number */
+            page_number?: number | null;
+            /** Quote */
+            quote: string;
+            /** Section Path */
+            section_path?: string[];
         };
         /** ExtractRuleCommand */
         ExtractRuleCommand: {
@@ -5366,6 +5793,22 @@ export interface components {
             review_template_version_id: string;
             /** Revision */
             revision: number;
+        };
+        /** ReviewEligibilityResultCommand */
+        ReviewEligibilityResultCommand: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "confirmed" | "changed" | "needs_clarification";
+            /** Expected Revision */
+            expected_revision: number;
+            /** Final Outcome */
+            final_outcome?: ("met" | "not_met" | "not_found" | "needs_review" | "manual_review") | null;
+            /** Idempotency Key */
+            idempotency_key: string;
+            /** Note */
+            note?: string | null;
         };
         /** ReviewHistoryView */
         ReviewHistoryView: {
@@ -7470,6 +7913,39 @@ export interface operations {
             };
         };
     };
+    preview_eligibility_api_v1_document_versions__version_id__eligibility_preview_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityPreviewView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     preview_review_template_api_v1_document_versions__version_id__review_template_preview_post: {
         parameters: {
             query?: never;
@@ -7693,6 +8169,208 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EDCSnapshotLookupView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_eligibility_assessments_api_v1_eligibility_assessments_get: {
+        parameters: {
+            query: {
+                study_id: string;
+                site_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityAssessmentSummaryView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_eligibility_assessment_api_v1_eligibility_assessments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEligibilityAssessmentCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityAssessmentView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_eligibility_assessment_api_v1_eligibility_assessments__assessment_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityAssessmentView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_eligibility_matrices_api_v1_eligibility_matrices_get: {
+        parameters: {
+            query: {
+                study_id: string;
+                site_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityMatrixView"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_eligibility_matrix_api_v1_eligibility_matrices_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEligibilityMatrixCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityMatrixView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_eligibility_result_api_v1_eligibility_results__result_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-CSRF-Token"?: string | null;
+            };
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewEligibilityResultCommand"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EligibilityResultView"];
                 };
             };
             /** @description Validation Error */

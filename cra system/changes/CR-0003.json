@@ -1,0 +1,66 @@
+{
+  "id": "CR-0003",
+  "date": "2026-12-18",
+  "kind": "user_feature_request",
+  "source": "用户要求在监察阶段筛选期增加方案入排提取、文字病历上传与逐条证据核对",
+  "requirement_fingerprints": {
+    "CRA-R013": "366b411d3308137d294cdd9c5da4eb5480075db3dd8844b74599d92edfbde74e",
+    "CRA-R046": "391551de2620637e9fc3cfe87f8482a966843e8999ad84ef4b1d3d6d76fa72e2"
+  },
+  "module_reviews": {
+    "M03": {
+      "decision": "updated",
+      "reason": "明确章节和编号的入排标准可形成带来源、版本和复用的清单；自由文本不伪装成完整AST或规则树。",
+      "paths": [
+        "architecture/modules/M03-rules.md",
+        "architecture/API_CONTRACTS.md",
+        "architecture/DATA_MODEL.md"
+      ]
+    },
+    "M05": {
+      "decision": "updated",
+      "reason": "监察工作台新增筛选核对入口，逐条展示方案依据、病历原句、结果原因和独立CRA复核历史。",
+      "paths": [
+        "architecture/modules/M05-monitoring.md",
+        "architecture/API_CONTRACTS.md",
+        "architecture/DATA_MODEL.md"
+      ]
+    },
+    "M07": {
+      "decision": "updated",
+      "reason": "说明筛选期文字病历核对不改变EDC快照、未见语义或写回边界，现有EDC核对对象不扩展。",
+      "paths": [
+        "architecture/modules/M07-edc_import.md",
+        "architecture/API_CONTRACTS.md",
+        "architecture/DATA_MODEL.md"
+      ]
+    },
+    "M08": {
+      "decision": "updated",
+      "reason": "明确筛选期只使用文字可提取病历，不扩展普通病历图片OCR或W08/W14检验识别范围。",
+      "paths": [
+        "architecture/modules/M08-laboratory.md",
+        "architecture/API_CONTRACTS.md",
+        "architecture/DATA_MODEL.md"
+      ]
+    },
+    "M12": {
+      "decision": "updated",
+      "reason": "增加有锚点确定性入排提取和证据匹配子集；模型或语义能力未配置时保留人工核查并报告真实限制。",
+      "paths": [
+        "architecture/modules/M12-providers.md",
+        "architecture/API_CONTRACTS.md",
+        "architecture/DATA_MODEL.md"
+      ]
+    }
+  },
+  "validation": [
+    "tests/test_eligibility_matching.py",
+    "tests/integration/test_eligibility.py",
+    "web/tests/e2e/eligibility-screening.spec.ts",
+    "python3 tools/check_traceability.py",
+    "python3 tools/task_evidence.py"
+  ],
+  "status": "prepared",
+  "scope_note": "仅新增文字可提取病历的筛选期入排证据核对；不扩展普通病历图片OCR、通用语义模型、真实资料试用、正式部署或临床验证，W15仍blocked。"
+}

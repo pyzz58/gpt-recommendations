@@ -20,11 +20,11 @@ MANIFEST = json.loads(
 )
 
 
-def test_current_manifest_has_all_40_scenarios_and_valid_evidence():
+def test_current_manifest_has_all_41_scenarios_and_valid_evidence():
     scenarios = MANIFEST["scenarios"]
-    assert len(scenarios) == 40
+    assert len(scenarios) == 41
     assert {item["id"] for item in scenarios} == {
-        f"CRA-S{index:02d}" for index in range(1, 41)
+        f"CRA-S{index:02d}" for index in range(1, 42)
     }
     assert report.validate_manifest(ROOT, MANIFEST) == []
 

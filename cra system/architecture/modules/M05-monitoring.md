@@ -1,12 +1,12 @@
 # M05 四阶段监查工作台
 
-版本：5；状态：W12已实现服务端四阶段导航、连续监查聚合、访视恢复和真实浏览器两次监查；物理设备、弱网和临床节时验证仍待W15。代码位置：`backend/cra_app/monitoring/`。
+版本：6；状态：W12已实现服务端四阶段导航、连续监查聚合、访视恢复、真实浏览器两次监查及2026-12-18筛选期入排证据核对；物理设备、弱网和临床节时验证仍待W15。代码位置：`backend/cra_app/monitoring/`、`backend/cra_app/eligibility/`。
 
 ## 对应理论和任务
 
-理论：CRA-R001、CRA-R006、CRA-R012、CRA-R017、CRA-R026、CRA-R028、CRA-R032、CRA-R033、CRA-R037、CRA-R045。完整内容及出处见[理论清单](../../theory/REQUIREMENTS.md)与[对照表](../../traceability/INDEX.md)。
+理论：CRA-R001、CRA-R006、CRA-R012、CRA-R017、CRA-R026、CRA-R028、CRA-R032、CRA-R033、CRA-R037、CRA-R045、CRA-R046。完整内容及出处见[理论清单](../../theory/REQUIREMENTS.md)与[对照表](../../traceability/INDEX.md)。
 
-工作包：CRA-W06、CRA-W10、CRA-W12。验收场景：CRA-S10、CRA-S11、CRA-S12、CRA-S13、CRA-S35、CRA-S36、CRA-S39、CRA-S40。依赖模块：M01、M03、M04、M06。
+工作包：CRA-W06、CRA-W10、CRA-W12。验收场景：CRA-S10、CRA-S11、CRA-S12、CRA-S13、CRA-S35、CRA-S36、CRA-S39、CRA-S40、CRA-S41。依赖模块：M01、M03、M04、M06。
 
 ## 输入、输出和负责的数据
 
@@ -34,6 +34,10 @@
 - `monitoring_visits`的stage/revision继续作为导航版本；切换阶段记录操作历史和`global_lock_created=false`，未完成事项与紧急入口不受阻。
 - 前端三张页面按阶段复用既有模块；普通界面显示临床任务，资料/规则技术细节置于访前详情。
 - Playwright使用真实API和临时PostgreSQL完成两次监查，并以无localStorage的新浏览器上下文模拟换设备接续。真实iPad、弱网和临床总节时仍须W15。
+
+## 2026-12-18筛选期核对页
+
+左侧业务模块在“访视前”和“本次监查”之间增加“筛选核对”，只按当前项目/中心加载方案和文字病历。用户可上传方案、查看提取候选、集中确认并保存清单，再复用清单逐份上传病历。每条结果分开保存自动状态、原因、方案来源、病历原句和CRA复核历史；未找到、需核实、单位不一致和当前无法自动核查均不得并入正常。普通病历图片OCR未启用，页面和能力接口明确显示。
 
 ## 验收与变更
 

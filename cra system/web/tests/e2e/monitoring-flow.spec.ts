@@ -167,9 +167,16 @@ test("two monitoring cycles survive refresh, relogin and device change", async (
   if (await initialLogin.isVisible().catch(() => false)) {
     await initialLogin.click();
   }
-  await expect(page.getByTestId("create-study-form")).toBeVisible();
-  await page.getByLabel("项目编号").fill("W12-E2E");
-  await page.getByLabel("项目名称").fill(
+  await expect(
+    page.getByRole("heading", { name: "项目与中心", level: 1 })
+  ).toBeVisible();
+  const createStudy = page.getByTestId("create-study-form");
+  if (!(await createStudy.isVisible().catch(() => false))) {
+    await page.getByText("新建项目", { exact: true }).click();
+  }
+  await expect(createStudy).toBeVisible();
+  await createStudy.getByLabel("项目编号").fill("W12-E2E");
+  await createStudy.getByLabel("项目名称").fill(
     "W12 Synthetic End-to-End Study"
   );
   await page.getByRole("button", { name: "保存项目" }).click();
@@ -584,6 +591,12 @@ test("two monitoring cycles survive refresh, relogin and device change", async (
 
   await page.evaluate(() => window.localStorage.clear());
   await page.reload();
+  await page
+    .getByLabel("项目", { exact: true })
+    .selectOption(study!.id);
+  await page
+    .getByLabel("中心", { exact: true })
+    .selectOption(siteA!.id);
   await page.getByTestId("workspace-module-monitoring").click();
   await expect(page.getByRole("heading", { name: "Synthetic second E2E visit" })).toBeVisible();
 

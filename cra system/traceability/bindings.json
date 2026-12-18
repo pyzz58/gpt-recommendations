@@ -136,14 +136,14 @@
     {
       "requirement_id": "CRA-R013",
       "module_id": "M07",
-      "reviewed_revision": 2,
-      "reviewed_digest": "8410adb6a33bc0d3f960bc9c3cbf37704e14e1c22c6e6842c0fdcd562e41422f"
+      "reviewed_revision": 3,
+      "reviewed_digest": "366b411d3308137d294cdd9c5da4eb5480075db3dd8844b74599d92edfbde74e"
     },
     {
       "requirement_id": "CRA-R013",
       "module_id": "M08",
-      "reviewed_revision": 2,
-      "reviewed_digest": "8410adb6a33bc0d3f960bc9c3cbf37704e14e1c22c6e6842c0fdcd562e41422f"
+      "reviewed_revision": 3,
+      "reviewed_digest": "366b411d3308137d294cdd9c5da4eb5480075db3dd8844b74599d92edfbde74e"
     },
     {
       "requirement_id": "CRA-R014",
@@ -486,6 +486,24 @@
       "module_id": "M05",
       "reviewed_revision": 2,
       "reviewed_digest": "3f1accdfdddf6c70c45da70b33ea3b6ccab1282bc5e5cfd26ddb93cb7767e769"
+    },
+    {
+      "requirement_id": "CRA-R046",
+      "module_id": "M03",
+      "reviewed_revision": 1,
+      "reviewed_digest": "391551de2620637e9fc3cfe87f8482a966843e8999ad84ef4b1d3d6d76fa72e2"
+    },
+    {
+      "requirement_id": "CRA-R046",
+      "module_id": "M05",
+      "reviewed_revision": 1,
+      "reviewed_digest": "391551de2620637e9fc3cfe87f8482a966843e8999ad84ef4b1d3d6d76fa72e2"
+    },
+    {
+      "requirement_id": "CRA-R046",
+      "module_id": "M12",
+      "reviewed_revision": 1,
+      "reviewed_digest": "391551de2620637e9fc3cfe87f8482a966843e8999ad84ef4b1d3d6d76fa72e2"
     }
   ]
 }
