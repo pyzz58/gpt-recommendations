@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -36,10 +37,6 @@ def _run_candidate(
     uv = shutil.which("uv")
     if not uv:
         raise RuntimeError("uv executable is required for isolated provider probe")
-    packages = {
-        "paddleocr": ["paddleocr==3.7.0", "paddlepaddle==3.3.1"],
-        "docling": ["docling==2.145.0"],
-    }[engine]
     command = [
         uv,
         "run",
@@ -48,8 +45,31 @@ def _run_candidate(
         "--python",
         "3.12",
     ]
-    for package in packages:
-        command.extend(["--with", package])
+    if engine == "docling":
+        lock_name = (
+            "ocr-macos-arm64-py312.txt"
+            if sys.platform == "darwin" and platform.machine() == "arm64"
+            else "ocr-linux-py312.txt"
+        )
+        command.extend(
+            [
+                "--index",
+                "https://download.pytorch.org/whl/cpu",
+                "--index-strategy",
+                "unsafe-best-match",
+                "--with-requirements",
+                str(root / "provider-locks" / lock_name),
+            ]
+        )
+    else:
+        command.extend(
+            [
+                "--with",
+                "paddleocr==3.7.0",
+                "--with",
+                "paddlepaddle==3.3.1",
+            ]
+        )
     command.extend(
         [
             "python",
@@ -69,6 +89,7 @@ def _run_candidate(
         else ""
     )
     environment.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
+    environment.setdefault("UV_TORCH_BACKEND", "cpu")
     completed = subprocess.run(
         command,
         cwd=root,
